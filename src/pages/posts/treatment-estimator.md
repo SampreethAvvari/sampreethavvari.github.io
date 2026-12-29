@@ -16,8 +16,8 @@ stats:
   - value: "4 fields"
     label: "frozen on every saved line: price, tier, label and price book version"
     tone: "emerald"
-  - value: "$34"
-    label: "to run from October 1 to 28, measured from the billing export. The app itself cost 14 cents"
+  - value: "$28"
+    label: "to run in November 2026, measured from the billing export. The app itself cost 10 cents"
     tone: "amber"
 facts:
   - label: "Problem"
@@ -29,7 +29,7 @@ facts:
   - label: "Runs on"
     value: "Cloud Run and Cloud SQL Postgres, reading the day's consults from the CDF."
   - label: "Cost"
-    value: "$34 from October 1 to 28, 2026, measured; the app itself cost 14 cents."
+    value: "$28 in November 2026, measured; the app itself cost 10 cents."
   - label: "Built"
     value: "14.5 hours from the first commit on May 7, 2026 to v1.0.0 on May 8."
 ---
@@ -89,7 +89,7 @@ The second click finds nothing to update and stops.
 
 Coordinators quote from it for all three offices. A read only audit on August 27 covered every live estimate in production. I have no usage count since then.
 
-It cost $34 from October 1 to 28, measured from the billing export. The always on database is $33.20 of that. The app cost 14 cents, because it scales to zero between consults.
+It cost $27.63 in November, measured from the billing export. The always on database is $26.95 of that. The app cost 10 cents, because it scales to zero between consults.
 
 I have not measured time per quote, before or after, or how often a printed number used to be wrong.
 

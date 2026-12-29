@@ -119,17 +119,18 @@ const arch: Architecture = {
     { title: "Reopen moves, never copies", body: "Reopening moves the live rows to the next revision, so payments still point at the right lines. The update is guarded on status and revision, so two clicks cannot both move them.", source: "app/_actions/estimate.ts:672" },
     { title: "No grant means read only", body: "A new account lands as a viewer and can write nothing until someone grants a role. It fails closed.", source: "lib/auth/guards.ts:29" },
   ],
-  // GCP billing export, account 013C47, Oct 1 to 28 2026, net of credits
-  // (project-docs/fde-refresh/costs/by-service.csv).
+  // project-docs/fde-refresh/costs/2026-11-by-project.csv and 2026-11-by-service.csv:
+  // hybridge-estimator 27.63 net, Nov 1 to 30. Cloud SQL 26.95, Secret Manager 0.40,
+  // Artifact Registry 0.18, Cloud Run 0.10.
   cost: {
-    total: "$34",
-    period: "in October",
-    method: "Measured from the Google Cloud billing export, October 1 to 28, net of credits. The always on database is almost all of it, $23.45 of that for the instance alone. The app itself scales to zero between consults.",
+    total: "$28",
+    period: "in November",
+    method: "Measured from the Google Cloud billing export, November 1 to 30, net of credits. The always on database is almost all of it. The app itself scales to zero between consults.",
     parts: [
-      { label: "Cloud SQL, always on", usd: 33.20 },
-      { label: "Secret Manager", usd: 0.39 },
-      { label: "Image registry", usd: 0.15 },
-      { label: "Cloud Run, per request", usd: 0.14 },
+      { label: "Cloud SQL, always on", usd: 26.95 },
+      { label: "Secret Manager", usd: 0.4 },
+      { label: "Image registry", usd: 0.18 },
+      { label: "Cloud Run, per request", usd: 0.1 },
     ],
   },
   live: {

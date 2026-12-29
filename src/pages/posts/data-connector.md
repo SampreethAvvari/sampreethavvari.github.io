@@ -89,6 +89,6 @@ Three people are on the list: our marketing lead, a marketing teammate and me. F
 
 The live service runs the October 27 code plus direct Business Profile data, on one warm instance with CPU billed only while a request runs. The accuracy layer is built and tested on main and is not live yet.
 
-Cost is not measured yet. The billing export for this project switched on October 28, 2026, so there is no measured month. Time saved is not measured either.
+Its project cost $23.86 in November, shared with the warehouse jobs it reads from and the status page. Time saved is not measured.
 
 What I would keep: the server does the math and carries the caveats, and Claude says it in plain English.

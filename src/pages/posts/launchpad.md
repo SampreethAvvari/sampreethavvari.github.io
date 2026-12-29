@@ -2,7 +2,7 @@
 title: "Every Hybridge app on one board, every request in one list"
 date: "2026-10-23"
 layout: ../../layouts/PostLayout.astro
-description: "Staff needed one place to open every app, leaders wanted to see what was being built, and change requests got lost in chats. I built one board and one request list six apps share."
+description: "Staff needed one place to open every app, leaders wanted to see what was being built, and change requests got lost in chats. I built one board and one request list seven apps share."
 img_path: "/launchpad.png"
 architecture: "launchpad"
 img_alt: "Hybridge Launchpad: one board of every Hybridge app, and one request list the other apps share"
@@ -15,8 +15,8 @@ stats:
   - value: "19 minutes"
     label: "from our VP of finance's request in the Cowork tab to the live fix on Oct 28"
     tone: "blue"
-  - value: "6 apps"
-    label: "send their feature requests to one list, each through its own Google ID token"
+  - value: "0.9 days"
+    label: "median from a request filed to marked done, with 91 of 108 done from Oct 26 to Dec 29, 2026"
     tone: "amber"
 facts:
   - label: "Problem"
@@ -24,11 +24,11 @@ facts:
   - label: "What I built"
     value: "One board where anyone at Hybridge opens any app and four leaders see the work, plus one request list."
   - label: "Outcome"
-    value: "Six apps file requests into one list; a finance request filed October 28, 2026 was live 19 minutes later."
+    value: "91 of 108 requests filed from October 26 to December 29, 2026 marked done, a median 0.9 days after filing."
   - label: "Runs on"
     value: "Cloud Run and Firestore behind IAP, with a second relay service for the other apps."
   - label: "Cost"
-    value: "$0.32 for the whole Google Cloud project from October 1 to 28, 2026, measured."
+    value: "$0.68 for the whole Google Cloud project in November 2026, measured."
   - label: "Built"
     value: "78 minutes from the first commit to a working live board on October 22, 2026."
 ---
@@ -47,7 +47,7 @@ Launchpad is one page behind Google sign in. The Apps tab shows every project as
 
 I am the only editor. I drag a card to another pane, hide it, reword it or add a project, and each save writes the project and a history entry with who, when, and every field's old and new value.
 
-Then a Feature requests tab: paste a screenshot with Ctrl+V, write a line, send. Each request gets an FR number that never changes. The same screen lives inside six other apps, which all send to one relay. [Open the drawing](/architecture/launchpad) for the board, and [the relay's drawing](/architecture/feature-requests) for the apps that call it.
+Then a Feature requests tab: paste a screenshot with Ctrl+V, write a line, send. Each request gets an FR number that never changes. The same screen lives inside seven other apps, which all send to one relay. [Open the drawing](/architecture/launchpad) for the board, and [the relay's drawing](/architecture/feature-requests) for the apps that call it.
 
 ## The sprint
 
@@ -63,7 +63,7 @@ The request list came together on the afternoon of October 23, starting at 1:19 
 - 3:24 PM: the relay live. <span class="egg" tabindex="0" data-egg="It came from the Cowork tab at 3:32 PM and was deleted that afternoon. Deletes are soft and the counter only counts up.">FR-0001</span> arrived eight minutes later.
 - 4:19 PM: any app can delete a request.
 
-Chat pings went live on October 27. The Doctor Portal became the sixth caller on October 29.
+Chat pings went live on October 27. The Doctor Portal became the sixth caller on October 29, and Reconciliation the seventh on November 2.
 
 At 11:44 AM on October 28, our VP of finance filed FR-0004 from the Cowork Dashboard: Rest of month on the cash flow view should include today. The fix merged at 11:58 AM, and the new revision was live at 12:03 PM, 19 minutes after the request.
 
@@ -71,7 +71,7 @@ I deploy by hand from main.
 
 ## The hard parts
 
-**Apps cannot get through IAP.** In June, IAP on Cloud Run refused a scripted service account token from the old board's sync job. So the relay is Launchpad's image deployed a second time as `launchpad-requests`, with no IAP. Cloud Run lets in only the six app accounts, and the code checks again before it trusts a name:
+**Apps cannot get through IAP.** In June, IAP on Cloud Run refused a scripted service account token from the old board's sync job. So the relay is Launchpad's image deployed a second time as `launchpad-requests`, with no IAP. Cloud Run lets in only the app accounts on its list, seven now, and the code checks again before it trusts a name:
 
 ```ts
 // lib/requests/relay.ts
@@ -85,7 +85,7 @@ if (!email || !STAFF_EMAIL.test(email)) return null;
 
 The security review before merge added one rule: nobody is an admin through an app. Statuses, headings and Copy stay in Launchpad.
 
-**One screen inside six apps.** Five apps are Next.js and one is Express, so the screen is one custom element in a shadow root that each app copies in. Inside a shadow root the active element is the host, so Tab walked out of dialogs until the focus trap learned to look inside. The editor's stylesheet never reached the shadow root either, and a typed trailing space vanished until its base CSS moved into the element.
+**One screen inside many apps.** At launch five apps were Next.js and one was Express, so the screen is one custom element in a shadow root that each app copied in. Inside a shadow root the active element is the host, so Tab walked out of dialogs until the focus trap learned to look inside. The editor's stylesheet never reached the shadow root either, and a typed trailing space vanished until its base CSS moved into the element.
 
 **25 MB through three hops.** A screenshot goes from the browser to the app, the relay and a private bucket. Next cuts a body copied into middleware at 10 MB, so a 12 MB upload failed in testing. The request API skips middleware now, each app streams the body through, and the browser sends big files two at a time. Files come back with a sandbox policy.
 
@@ -101,9 +101,9 @@ The security review before merge added one rule: nobody is an admin through an a
 
 On October 29 the board held 38 projects, 22 of them live, and its history held 21 edits. I do not track page views, so I have no visit numbers.
 
-The request counter reached FR-0006 on October 29. That day four requests about three apps were on the list: two shipped, one in progress and one queued.
+By December 29, 108 requests had been filed since October 26, for 11 apps, the lab's doctor portal most of all, and 91 were marked done. The median from filing to the done mark was 0.9 days: 55 of the 91 within a day and 86 within a week. I mark a request done after its release ships.
 
-The whole Google Cloud project cost $0.32 from October 1 to 28, most of it the retired June board's secrets and sync job. Request time for Launchpad, the relay and the old board together came to under two cents.
+The whole Google Cloud project cost $0.68 in November: $0.25 of secrets, $0.17 of Firestore and $0.11 of Cloud Run for every service in it.
 
 Still open: Doc Coach and NPC Coach do not have the tab yet.
 

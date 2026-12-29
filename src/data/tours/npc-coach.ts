@@ -14,9 +14,9 @@ export const npcCoach: Tour = {
   problem:
     "New-patient coordinators are the practice's first advocates, and their calls set the tone for everything after. But nobody could listen to every call, so coaching was anecdotal. The design constraint came from the top: correctness beats conversion, and booking rate is explicitly not the success metric.",
   metrics: [
-    { label: "Calls graded", value: "690", sub: "real calls since June 17" },
+    { label: "Calls graded", value: "970", sub: "real calls from June 17 to Dec 28" },
     { label: "Call end to grade", value: "14 min", sub: "median, October" },
-    { label: "Tests", value: "1,000+" },
+    { label: "Recordings read", value: "41,000+", sub: "to find the new patient calls" },
     { label: "Built in", value: "16 days", sub: "including the React dashboard" },
   ],
   concepts: ["Speech-to-text + diarization", "Structured LLM scoring", "Hard gates vs weighted scores", "Idempotent ingestion", "Ports and adapters", "Evidence-quoted evals"],
@@ -109,5 +109,5 @@ export const npcCoach: Tour = {
     { lane: "Deliver", items: ["React dashboard: runs, steppers, logs, analytics", "Email reports to coordinator + manager", "Firestore state · BigQuery audit · Terraform · ports-and-adapters demo mode"] },
   ],
   outcome:
-    "690 new patient calls since June 17 have been graded on the same rubric, with receipts. The ports-and-adapters design means the whole pipeline runs on synthetic data in demo mode, which is exactly what this tour is. No real transcripts, recordings or caller details appear here, and coordinators appear as C-1, C-2 and so on.",
+    "970 new patient calls from June 17 to December 28 have been graded on the same rubric, with receipts. The ports-and-adapters design means the whole pipeline runs on synthetic data in demo mode, which is exactly what this tour is. No real transcripts, recordings or caller details appear here, and coordinators appear as C-1, C-2 and so on.",
 };

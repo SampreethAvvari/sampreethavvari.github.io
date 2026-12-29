@@ -57,7 +57,7 @@
           <text data-node-label="" data-detail-anchor="" x="585" y="110" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Google and vendors</text>
         <text data-detail="context" x="585" y="126" class="t-muted" font-size="9" text-anchor="middle">Gemini, Gmail, Zoom</text>
         </g>
-        <g id="node-ops" data-node-id="ops" data-node-label="Ops and lab apps" tabindex="0" role="button" aria-label="Focus Ops and lab apps, 16 services, 2 sites, Architecture component" aria-pressed="false" data-node-kind="frontend" data-node-sublabel="16 services, 2 sites" data-node-context="Architecture component">
+        <g id="node-ops" data-node-id="ops" data-node-label="Ops and lab apps" tabindex="0" role="button" aria-label="Focus Ops and lab apps, 21 services, 5 families, Architecture component" aria-pressed="false" data-node-kind="frontend" data-node-sublabel="21 services, 5 families" data-node-context="Architecture component">
           <rect x="740" y="80" width="170" height="64" rx="6" class="c-mask"/>
           <rect x="740" y="80" width="170" height="64" rx="6" class="c-frontend" stroke-width="1.5"/>
           <g aria-hidden="true" data-semantic-sigil="frontend" class="semantic-sigil s-frontend" transform="translate(746 86) scale(0.6875)">
@@ -67,16 +67,16 @@
             <circle cx="6.3" cy="4.8" r=".7" class="sigil-fill"/>
           </g>
           <text data-node-label="" data-detail-anchor="" x="825" y="110" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Ops and lab apps</text>
-        <text data-detail="context" x="825" y="126" class="t-muted" font-size="9" text-anchor="middle">16 services, 2 sites</text>
+        <text data-detail="context" x="825" y="126" class="t-muted" font-size="9" text-anchor="middle">21 services, 5 families</text>
         </g>
-        <g id="node-relay" data-node-id="relay" data-node-label="Launchpad" tabindex="0" role="button" aria-label="Focus Launchpad, request relay, 6 callers, Architecture component" aria-pressed="false" data-node-kind="backend" data-node-sublabel="request relay, 6 callers" data-node-context="Architecture component">
+        <g id="node-relay" data-node-id="relay" data-node-label="Launchpad" tabindex="0" role="button" aria-label="Focus Launchpad, request relay, 7 callers, Architecture component" aria-pressed="false" data-node-kind="backend" data-node-sublabel="request relay, 7 callers" data-node-context="Architecture component">
           <rect x="980" y="80" width="170" height="64" rx="6" class="c-mask"/>
           <rect x="980" y="80" width="170" height="64" rx="6" class="c-backend" stroke-width="1.5"/>
           <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(986 86) scale(0.6875)">
             <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
           </g>
           <text data-node-label="" data-detail-anchor="" x="1065" y="110" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Launchpad</text>
-        <text data-detail="context" x="1065" y="126" class="t-muted" font-size="9" text-anchor="middle">request relay, 6 callers</text>
+        <text data-detail="context" x="1065" y="126" class="t-muted" font-size="9" text-anchor="middle">request relay, 7 callers</text>
         </g>
         <g id="node-patients" data-node-id="patients" data-node-label="Patients" tabindex="0" role="button" aria-label="Focus Patients, web, tablet, email, Architecture component" aria-pressed="false" data-node-kind="external" data-node-sublabel="web, tablet, email" data-node-context="Architecture component">
           <rect x="40" y="280" width="170" height="64" rx="6" class="c-mask"/>

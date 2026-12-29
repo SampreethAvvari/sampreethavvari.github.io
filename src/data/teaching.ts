@@ -40,6 +40,32 @@ export const typeMeta: Record<MaterialType, { label: string; icon: string }> = {
 
 export const teaching: TeachingMaterial[] = [
   {
+    slug: "intern-courses",
+    type: "blog",
+    stream: "sde",
+    title: "GitHub and Google Cloud at Hybridge, for our intern",
+    description:
+      "Two hands on courses I wrote for our AI engineering intern, from a first commit to a tagged deploy and a rollback on Google Cloud.",
+    whatToExpect:
+      "How I taught someone new to Git and to the cloud to ship the way we ship at Hybridge. The courses themselves stay inside the company; this is what is in them, how the practice was set up so nothing real could break, and how it went.",
+    cover: "/teaching/intern-courses.png",
+    addedAt: "2026-12-16",
+    body: `
+<h2>Why I wrote them</h2>
+<p>Our AI engineering intern joined new to Git and new to Google Cloud. I wanted them shipping the way we ship, on our own rules, without a week of reading and without touching anything a patient or a doctor depends on.</p>
+<p>So I wrote two courses, published inside Hybridge on December 4: GitHub at Hybridge and Google Cloud at Hybridge. Each chapter teaches one idea with a picture you can click, then sends you to do it.</p>
+<h2>What is inside</h2>
+<p><strong>GitHub at Hybridge</strong>, 11 chapters and 9 exercises: Git remembers every version of a folder; a branch is a safe place to work; a pull request is how a branch earns its way into main; when two people change the same line; robots that run when something happens; a version is a name for one exact commit; how a change reaches a treatment coordinator's screen; and shipping a change the Hybridge way.</p>
+<p><strong>Google Cloud at Hybridge</strong>, 12 chapters and 12 exercises: one project per app; one billing account that pays for many projects; the rules for patient data; permissions as a list of who, what and where; where every Hybridge app runs; four places data lives; two kinds of front door; how a robot on GitHub is allowed into Google Cloud; knowing what the app did; and leaving the sandbox tidy.</p>
+<p>Day one setup is the first exercise: accounts, VS Code with Claude Code, and a sign in routine for every morning.</p>
+<h2>Practice that cannot break anything</h2>
+<p>Every exercise runs on a small practice app, a cut down estimate tool, in its own private repo and its own Google Cloud project. The intern owns that project and nothing else. It has a $10 budget, and the repo's checks run only on pull requests, so the whole course costs about 30 minutes of GitHub Actions. Every pull request comes to me for review, the same as real work.</p>
+<h2>How it went</h2>
+<p>Both courses were finished on December 16. The capstone was a real release: a pull request, a version tag, a deploy to Cloud Run, then a rollback drill to the version before it. The first rollback try failed on a typo in the revision name, which the audit log kept, and the second worked. The sandbox cost two cents.</p>
+<p>What I would keep: teach on a copy of the real thing, with the real rules, where a mistake costs two cents.</p>
+`,
+  },
+  {
     slug: "the-rag-compass",
     type: "pdf",
     stream: "aie",

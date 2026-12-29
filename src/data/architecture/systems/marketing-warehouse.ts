@@ -131,9 +131,20 @@ const arch: Architecture = {
     { title: "No names in the workbook", body: "The email reads BigQuery only. Names, phone numbers, emails and record IDs stay in BigQuery, and landing page links are cut at the query string.", source: "src/connectors/daily_email/main.py:1" },
     { title: "One send per morning", body: "email-daily allows a single retry, since a retry after a good send would mail it twice. It runs as its own account with read access to BigQuery.", source: "deploy/setup_daily_email.sh:46" },
   ],
-  // hybridge-mktg-data bills to account 014441, whose export was switched on
-  // Oct 28, 2026 and is still empty (project-docs/fde-refresh/costs/by-project.csv).
-  cost: null,
+  // project-docs/fde-refresh/costs/2026-11-by-project.csv and 2026-11-by-service.csv:
+  // hybridge-mktg-data 23.86 net, Nov 1 to 30. BigQuery 11.49, Cloud Run 9.74,
+  // Cloud Scheduler 1.05, Vertex AI 0.89, Secret Manager 0.52, Artifact Registry 0.16.
+  cost: {
+    total: "$24",
+    period: "in November",
+    method: "Measured from the Google Cloud billing export, November 1 to 30, net of credits, for the whole project. The warehouse jobs share it with the Data connector and the status page. The export cannot split Cloud Run by service.",
+    parts: [
+      { label: "BigQuery", usd: 11.49 },
+      { label: "Cloud Run, every job and service", usd: 9.74 },
+      { label: "Scheduler", usd: 1.05 },
+      { label: "Vertex AI, secrets, images", usd: 1.57 },
+    ],
+  },
   // gcloud scheduler jobs list --project hybridge-mktg-data --location us-central1:
   // nine trigger-* pulls at 0 6 * * * America/New_York, trigger-email at 30 6.
   live: {

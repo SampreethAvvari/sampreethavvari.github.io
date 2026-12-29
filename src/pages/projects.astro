@@ -107,6 +107,9 @@ const galleryFor = (t: string) => {
 // yet (in build) or runs on sample data (a prototype).
 type Status = { label: string; cls: string; live: boolean };
 const statusOf = (p: any): Status => {
+  // An entry can say where it stands in its own words ("On staging",
+  // "In testing"); that wins over anything read from the text.
+  if (p.status) return { label: p.status, cls: "", live: false };
   if (p.tier === "personal") return { label: "Open source", cls: "", live: false };
   if (p.tier === "research") return { label: "Research", cls: "", live: false };
   if (p.tier === "academic") return { label: "Academic", cls: "", live: false };
@@ -232,6 +235,7 @@ const rest = industry
 const research = projects.filter((p) => p.tier === "research");
 const academic = projects.filter((p) => p.tier === "academic");
 const personal = projects.filter((p) => p.tier === "personal");
+const qlaws = projects.filter((p) => p.tier === "qlaws");
 const liveCount = [...flagships, ...rest].filter((c) => c.status.live).length;
 
 const WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"];
@@ -247,6 +251,7 @@ const sections: Section[] = [
     items: flagships,
   },
   { id: "more", variant: "tile", title: "More from Hybridge.", tail: "From daily tools to ones still in build.", items: rest },
+  { id: "qlaws", variant: "flag", title: "At QLaws.", tail: "As co-CTO, since November 2026.", items: qlaws.map(card) },
   {
     id: "academic",
     variant: "tile",
@@ -254,14 +259,15 @@ const sections: Section[] = [
     tail: "The work that taught me how.",
     items: [...research, ...academic].map(card),
   },
-  { id: "open-source", variant: "flag", title: "Built in the open.", tail: "The one I build for myself.", items: personal.map(card) },
+  { id: "open-source", variant: "flag", title: "Built for myself.", tail: "One in the open, one private.", items: personal.map(card) },
 ].filter((s) => s.items.length > 0) as Section[];
 
 const counts = [
   { n: industry.length, label: "industry", href: "#industry" },
+  { n: qlaws.length, label: "QLaws", href: "#qlaws" },
   { n: academic.length, label: "academic", href: "#academic" },
   { n: research.length, label: "research", href: "#academic" },
-  { n: personal.length, label: "open source", href: "#open-source" },
+  { n: personal.length, label: "personal", href: "#open-source" },
 ].filter((c) => c.n > 0);
 
 const STAR_PARTS = [

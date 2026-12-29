@@ -209,9 +209,20 @@ const arch: Architecture = {
     { title: "One SELECT, own dataset", body: "The guard parses every query, refuses anything but a single SELECT, and points each table at the person's own dataset.", source: "src/data_connector/sql_guard.py:69" },
     { title: "New tables start hidden", body: "Every warehouse table needs a rule in the catalog before anyone sees it, and more detailed columns need their own box.", source: "src/data_connector/catalog.py:1" },
   ],
-  // hybridge-mktg-data bills to account 014441, whose export was switched on
-  // Oct 28, 2026 and is still empty (project-docs/fde-refresh/costs/by-project.csv).
-  cost: null,
+  // project-docs/fde-refresh/costs/2026-11-by-project.csv and 2026-11-by-service.csv:
+  // hybridge-mktg-data 23.86 net, Nov 1 to 30. BigQuery 11.49, Cloud Run 9.74,
+  // Cloud Scheduler 1.05, Vertex AI 0.89, Secret Manager 0.52, Artifact Registry 0.16.
+  cost: {
+    total: "$24",
+    period: "in November",
+    method: "Measured from the Google Cloud billing export, November 1 to 30, net of credits, for the whole project. The Data connector shares it with the warehouse jobs it reads from and the status page. The export cannot split Cloud Run by service.",
+    parts: [
+      { label: "BigQuery", usd: 11.49 },
+      { label: "Cloud Run, every job and service", usd: 9.74 },
+      { label: "Scheduler", usd: 1.05 },
+      { label: "Vertex AI, secrets, images", usd: 1.57 },
+    ],
+  },
   // Request driven: a person asks Claude. 480 calls from 3 people, Oct 23 to 29
   // (connector.calls). Path: ask, MCP call, guard, own views, warehouse, back.
   live: {

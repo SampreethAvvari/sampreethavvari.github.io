@@ -12,10 +12,10 @@ const arch: Architecture = {
   headline: "Puts each patient's records on one chart.",
   tail: "Built for coordinators at three offices.",
   lede:
-    "The CDF dashboard reads the day's book from the Denticon mirror and puts intakes, estimates and recorded consults onto each patient's chart. Rules link what they can prove, a coordinator links the rest, and every link is one audited transaction.",
+    "The CDF dashboard reads the day's book from the Denticon mirror and puts intakes, estimates, recorded consults and the offices' patient folders onto each patient's chart. Rules link what they can prove, a coordinator links the rest, and every link is one audited transaction.",
   titleBlock: [
     ["System", "CDF Patient Dashboard"],
-    ["Revision", "v0.27.0"],
+    ["Revision", "v0.49.0"],
     ["Live since", "Jun 23, 2026"],
     ["Runs on", "Cloud Run, Firestore"],
     ["Region", "us-central1"],
@@ -28,8 +28,8 @@ const arch: Architecture = {
   readouts: [
     { value: "15", unit: "min", label: "at most between matcher runs while anyone has the dashboard open" },
     { value: "453 of 453", label: "blind test against bookings: when the rules picked a chart, it was the right one" },
-    // hybridge-cdf docs/plans/2026-09-30-intake-links.md: name + booking links 81 of 103 real intakes.
-    { value: "81 of 103", label: "real intakes the name and booking rule links by itself, measured Sep 30. A coordinator confirms the rest" },
+    // The CDF repo, docs/plans/2026-11-02-patient-folders.md: dry run 2026-11-02, 435 of 484 folders link by the rule.
+    { value: "435 of 484", label: "Rochester patient folders the rule put on a chart by itself in the first dry run, Nov 2. A person links the rest" },
     { value: "259", unit: "links", label: "written by the first backfill with 0 errors, each audited and undoable" },
   ],
   svg,
@@ -37,7 +37,7 @@ const arch: Architecture = {
     { id: "day-list", label: "The day's list", focus: ["mirror", "links", "app", "board", "staff"], note: "Coordinators open a day of the book from the mirror and click a patient to see every record on one profile." },
     { id: "record-links", label: "Record links", focus: ["estimator", "docreview", "mirror", "links", "app", "records"], note: "Rules put consults and estimates on a chart. Each write is one audited transaction, and a person's call always wins." },
     { id: "intake-event", label: "Intake finished", focus: ["renderer", "app", "links", "records"], note: "The renderer posts a signed event, the CDF links the intake and answers, and a sweep catches any lost event." },
-    { id: "sign-in", label: "Sign in", focus: ["staff", "auth", "board", "app"], note: "Google sign in, then a signed session cookie that only company accounts can get." },
+    { id: "folders", label: "Patient folders", focus: ["drive", "board", "app", "staff"], note: "The offices' Drive folders land on their charts, and the profile shows the pictures in the team's order." },
   ],
   parts: {
     estimator: {
@@ -76,20 +76,20 @@ const arch: Architecture = {
     app: {
       kind: "My service",
       owner: "mine",
-      what: "Next.js 15 on Cloud Run with one warm instance. Seven tabs: Patients, Intake survey, Manual intake, Patient experience, Estimates, Consultations and Feature requests. It ships only from a version tag.",
+      what: "Next.js 15 on Cloud Run with one warm instance. Seven tabs, Patients, Intake survey, Manual intake, Patient experience, Estimates, Consultations and Feature requests, plus Access for admins. It ships only from a version tag.",
       fails: "Cloud Run keeps every revision, so a bad release goes back by moving traffic to the last one.",
       source: "docs/deploy.md:294",
     },
     board: {
       kind: "My app",
       owner: "mine",
-      what: "Patients is the landing page: a day, or a range up to 31 days, of every visit plus the intakes submitted then, filtered by the scheduler's own visit types. A profile joins every record on the Denticon id at read time, with a journey from intake to the next visit.",
-      source: "docs/HANDOFF.md:449",
+      what: "Patients is the landing page: a day, or a range up to 31 days, of every visit plus the intakes submitted then. A profile joins every record on the Denticon id at read time: intake, consult, estimates, visits, the patient folder, files added by appointment and lab scripts. Its one page sheet shows the pan the doctor drew on, cut from the consult note.",
+      source: "docs/HANDOFF.md:450",
     },
     staff: {
       kind: "People",
       owner: "outside",
-      what: "Treatment coordinators and office staff in Rochester, Buffalo and Syracuse. They decide any link the rules cannot prove, and no rule ever overwrites their decision.",
+      what: "Treatment coordinators and office staff in Rochester, Buffalo and Syracuse. Each person sees only the offices they are given. They decide any link the rules cannot prove, and no rule ever overwrites their decision.",
     },
     docreview: {
       kind: "My service",
@@ -98,11 +98,18 @@ const arch: Architecture = {
       fails: "The CDF gives up after 12 seconds and keeps no failure. A good answer is shared for three minutes, because each call reads a thousand documents on the other side.",
       source: "lib/profiles/lookups.ts:193",
     },
+    drive: {
+      kind: "Shared folders",
+      owner: "managed",
+      what: "Rochester and Syracuse save each patient's pans, photos and scans to a Drive folder per patient. The dashboard reads them as a viewer, links a folder to its chart on the full name and a visit within four days, sorts the pictures with Gemini and builds the team's PDF.",
+      fails: "A folder the rules cannot place waits in Folders to link, where a person picks the chart. Nothing is ever written back to Drive.",
+      source: "lib/folders/drive.ts:7",
+    },
     records: {
       kind: "Managed database",
       owner: "managed",
-      what: "Firestore patients, reports, record links and the audit log, with report PDFs in Cloud Storage. Documents staff add are stored under the record id only, because file names carry patient names.",
-      source: "docs/HANDOFF.md:462",
+      what: "Firestore patients, reports, record links, the access log and the audit log. Report PDFs and files staff add by appointment sit in Cloud Storage under the record id only, because file names carry patient names.",
+      source: "docs/HANDOFF.md:463",
     },
   },
   breaks: [
@@ -118,11 +125,22 @@ const arch: Architecture = {
   guards: [
     { title: "A person's call wins", body: "The matcher never touches a link a person decided and never links a chart a person rejected.", source: "lib/links/store.ts:123" },
     { title: "Decide again inside the write", body: "Every link write is one transaction that rereads the mirror, decides again and writes its audit entry. A stale screen gets a 409, not an overwrite.", source: "lib/links/store.ts:119" },
-    { title: "Never the scores", body: "Consult scoring never reaches this screen. The upstream sends an allowlist, and the CDF strips anything named like a score, percent or grade.", source: "lib/profiles/lookups.ts:193" },
+    { title: "No log line, no file", body: "Nobody sees a patient until they are given an office. Every profile opened and file downloaded writes its log line first, and a failed write fails the request.", source: "lib/access/log.ts:13" },
   ],
-  // hybridge-assessment-dev is not measured: its billing export has 0 rows
-  // (enabled 2026-10-28). project-docs/fde-refresh/costs/by-project.csv
-  cost: null,
+  // GCP billing export, November 2026, net of credits
+  // (project-docs/fde-refresh/costs/2026-11-by-project.csv and 2026-11-by-service.csv).
+  // The billing line "App Engine" is Cloud Firestore (its SKUs are Firestore ops and storage).
+  cost: {
+    total: "$129",
+    period: "in November",
+    method: "Measured from the Google Cloud billing export for November, net of credits. It is the whole project, which the dashboard shares with our survey app, so the dashboard's own share is lower.",
+    parts: [
+      { label: "Cloud Run: dashboard, sync, survey app, PDF service", usd: 59.63 },
+      { label: "Firestore", usd: 50.46 },
+      { label: "Gemini on Vertex AI", usd: 15.48 },
+      { label: "Build, secrets, registry, scheduler, storage", usd: 3.33 },
+    ],
+  },
   live: {
     mode: "event",
     label: "An intake finishes",

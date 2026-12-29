@@ -78,7 +78,7 @@ On September 14 the recipient list grew from two people to the CEO, the operatio
 
 The weekly report lands Monday at 8 AM and the monthly one on the first weekday, for the CEO, the operations group and the doctors who had consults. Anyone can also run one from the Analytics tab for any doctors and range, and every run is saved with its PDF in Drive and rows in two Sheet tabs.
 
-Since October 29 the instance stays warm 7 AM to 7 PM, and 8 AM sits inside that window. Cost is not measured yet: the billing export for this project only switched on October 28, 2026.
+Since October 29 the instance stays warm 7 AM to 7 PM, and 8 AM sits inside that window. Doc Coach's project cost $45.55 in November, report cards included; the export cannot split them out.
 
 I have not pulled a count of reports sent, and I do not have a measure of whether report cards changed how doctors run consults. Both are open.
 

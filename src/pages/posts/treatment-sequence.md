@@ -84,7 +84,7 @@ Staging is now a mode the option states, pinned by tests.
 
 Coordinators open a plan from any estimate, edit it in the builder, and download Word or PDF of what is on screen. A read only audit tries every scenario and option of every live estimate. Run against production on August 27: 271 attempts across every live estimate, 263 matched a validated master, 8 opened empty, 0 errors. All 8 were plans that mix Hybridge and dentures. The practice has masters for those; they are not transcribed yet.
 
-It has no bill of its own. It runs inside the estimator, which cost $34 for October 1 to 28. I have not counted how many plans coordinators have saved since.
+It has no bill of its own. It runs inside the estimator, whose project cost $27.63 in November. I have not counted how many plans coordinators have saved since.
 
 Automating the refresh is the next job, before the CDF patient dashboard starts using the packages too.
 

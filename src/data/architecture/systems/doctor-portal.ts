@@ -5,148 +5,151 @@ const arch: Architecture = {
   slug: "doctor-portal",
   rank: 60,
   status: "preview",
-  statusNote: "Preview on sample data",
+  statusNote: "Connected to the lab system's test environment",
   name: "Doctor Portal",
   project: "Doctor Portal",
   kind: "system",
   disciplines: ["fde", "sde"],
   post: "/posts/doctor-portal",
   headline: "Adds the Rx to the scanner's case.",
-  tail: "Live on sample data.",
+  tail: "On MagicTouch's test environment.",
   lede:
-    "Hybridge staff sign in through Google IAP and click through one made up practice, as the doctor or as the lab, with every case kept as sample data in Firestore. Real lab data is planned in two steps: the lab's own server through a connector that only sends out, then the MagicTouch API once its license is bought.",
+    "Doctors and the lab team sign in to one portal for the Rx, cases, messages and files, kept in Firestore and Cloud Storage behind a Next.js service on Cloud Run. For a linked practice, each new Rx goes through an outbox to MagicTouch's CRM API as a new case, on the lab system's test environment today, with files and status callbacks through its second API planned.",
   titleBlock: [
     ["System", "Doctor Portal"],
-    ["Revision", "v0.3.0"],
+    ["Revision", "0.16.5"],
     ["Live since", "Oct 28, 2026"],
     ["Runs on", "Cloud Run, Firestore"],
     ["Region", "us-east1"],
-    ["Data", "Sample only"],
-    ["Sign in", "Hybridge Google, IAP"],
-    ["Views", "Doctor and lab"],
+    ["Data", "Sample practices"],
+    ["Lab system", "Test environment"],
+    ["Sign in", "Google or email"],
     ["Scale", "1 scan : 1 case"],
     ["Drawn by", "S. Avvari"],
   ],
   readouts: [
+    // gcloud run revisions list: doctor-portal-00002 at 19:12:54Z (3:12 PM EDT), 3.7 h after the 11:30 AM sync on Oct 28.
     { value: "3.7", unit: "hours", label: "from the sync that made it top priority to a working live link" },
-    { value: "4", label: "things still pretend, listed on every release note" },
-    // gcloud run revisions list: doctor-portal-00001 at 19:03:13Z failed its first visit, 00002 at 19:12:54Z fixed it.
-    { value: "9", unit: "min", label: "from the revision that failed its first visit to the one that fixed it" },
-    { value: "4", unit: "weeks", label: "the portal sat behind other work before the lab lead made it top priority" },
+    // FR-0066 opened 12:22 PM Nov 25 (transcripts/2026-11-25-...); revision doctor-portal-00022 at 19:03:26Z, 2:03 PM EST.
+    { value: "101", unit: "min", label: "from the lab lead asking for an agreement box before Send to it being live" },
+    // apps/portal/lib/magictouch/sync/outbox.ts:19, QUEUE_BUDGET_MS = 3000.
+    { value: "3", unit: "sec", label: "the most a slow MagicTouch can add to a doctor's send; the outbox retries the rest" },
+    // Test environment set up Dec 17 (docs/magictouch/INTEGRATION.md, go live step 2); 0.16.1 live Dec 23, 9:37 AM (revision 00030).
+    { value: "6", unit: "days", label: "from the lab system's test environment opening to the live portal talking to it" },
   ],
   svg,
   views: [
-    { id: "today", label: "What runs today", focus: ["people", "iap", "ui", "app", "firestore", "seed"], note: "Hybridge accounts pass IAP and click through one made up practice. Every case is sample data in Firestore." },
-    { id: "one-case", label: "One case, not two", focus: ["scanner", "dlcpm", "app", "ui", "people"], note: "The scanner makes the case. The doctor adds the Rx to that same case here. Today it runs on sample cases." },
-    { id: "planned", label: "Real data, planned", focus: ["dlcpm", "connector", "gateway", "app"], note: "The lab server through an outbound connector first, the MagicTouch API once licensed. Neither is live." },
-    { id: "requests", label: "Ask for a change", focus: ["ui", "app", "relay"], note: "The Feature requests tab goes through the portal to Launchpad, carrying only the identity IAP verified." },
+    { id: "one-case", label: "One case per scan", focus: ["scanner", "dlcpm", "app", "ui", "people"], note: "The scanner opens the case, and the doctor adds the Rx to that same case in the portal." },
+    { id: "new-rx", label: "A new Rx reaches the lab", focus: ["people", "ui", "app", "firestore", "crm", "dlcpm"], note: "The Rx is saved first, then an outbox sends it to MagicTouch as a new case, on the lab system's test environment today." },
+    { id: "outside", label: "Doctors from outside", focus: ["people", "signin", "ui", "files", "app"], note: "A doctor gets in once the lab adds them, each to a practice of their own. Design files go from the browser straight to storage." },
+    { id: "pdf", label: "Read a PDF", focus: ["ui", "app", "gemini", "firestore"], note: "Gemini reads a filled out Rx or a surgical report, and the portal checks every answer against its own product list." },
   ],
   parts: {
     scanner: {
       kind: "Scanners",
       owner: "outside",
-      what: "The intraoral scanners in doctors' offices send the scan straight into the lab's case system, which opens the case. That part works today and the portal does not touch it.",
+      what: "The intraoral scanners in doctors' offices send the scan straight into the lab's case system, which opens the case. The portal does not touch that step.",
       source: "docs/phase-2-portal/PLAN.md",
     },
     dlcpm: {
       kind: "Lab case system",
       owner: "outside",
-      what: "MagicTouch DLCPM is where every lab case really lives, and the lab keeps working in it. Its own doctor portal cannot edit a case that already exists, so an Rx sent there opens a second case.",
+      what: "MagicTouch DLCPM is where every lab case lives, and the lab keeps working in it. Its own doctor portal cannot edit a case that already exists, so an Rx sent there opened a second case.",
       source: "docs/phase-2-portal/findings.md",
     },
-    connector: {
-      kind: "Planned",
-      owner: "planned",
-      what: "Planned, not live. A small program on a lab machine that reads the lab's local server with a read only login and sends changes out over HTTPS, so no port opens into the lab network. It waits on the server details and that login.",
-      source: "docs/phase-2-portal/PLAN.md",
+    crm: {
+      kind: "Vendor API",
+      owner: "outside",
+      what: "MagicTouch's CRM API reads every case and can add cases, calls and notes. Since December 23 the live portal talks to the lab system's test environment through it, linked only to the vendor's own test practice.",
+      fails: "A slow or unreachable API costs a send at most three seconds. The job stays in the outbox and tries again at one minute, ten minutes and an hour.",
+      source: "apps/portal/lib/magictouch/client/crm.ts",
     },
-    gateway: {
+    hub: {
       kind: "Vendor API",
       owner: "planned",
-      what: "Planned, not live. MagicTouch's Digital Gateway license covers both of its APIs and is not bought yet. Whether that API can add an Rx and files to a case the scanner made is the open question the whole plan rests on.",
-      source: "docs/phase-2-portal/PLAN.md",
+      what: "Planned, not live. MagicTouch's second API carries case files and calls back when a case changes status. Its client and the callback route are built and wait behind a switch.",
+      source: "apps/portal/lib/magictouch/client/hub.ts",
     },
     app: {
       kind: "My service",
       owner: "mine",
-      what: "doctor-portal on Cloud Run, Next.js 16 in standalone mode, no minimum instances and at most three. Server actions carry every change. A hand deploy script that refuses uncommitted changes, so no CI minutes are spent.",
+      what: "doctor-portal on Cloud Run, Next.js 16 in standalone mode, no minimum instances and at most three. Server actions carry every change, and for a linked practice each change the lab needs also queues a job for MagicTouch. A hand deploy script refuses uncommitted changes, so no CI minutes are spent.",
       fails: "The first revision failed its first visit on a Firestore rule the laptop store never enforced. The fixed revision went live 9 minutes after it.",
-      source: "scripts/deploy-portal.sh:72",
+      source: "scripts/deploy-portal.sh:307",
     },
     ui: {
       kind: "My app",
       owner: "mine",
-      what: "Submit Rx, Cases, Accounting, Resources and Account in React 19. A switch in the bar flips between the doctor's view of one made up practice and the lab's view, which stands in for MagicTouch until a link exists. Colour says whose move it is.",
+      what: "Submit Rx with the Full Arch and Onyx forms, Cases, Messages, Accounting, Resources and Account, in React 19 with dark mode. Staff flip between the doctor's view and the lab's; an outside doctor sees only their own practice. Colour says whose move it is.",
       source: "apps/portal/DESIGN.md",
     },
     people: {
       kind: "People",
       owner: "outside",
-      what: "Today, the lab lead and Hybridge reviewers on Hybridge Google accounts. Outside doctors and their staff come later, with a sign in of their own.",
-      source: "docs/phase-2-portal/PLAN.md",
+      what: "Today, the lab lead and the lab team, testing on sample practices. Outside doctors get in once the lab adds them, each to a practice of their own.",
+      source: "docs/phase-2-portal/sign-in.md",
     },
-    iap: {
+    signin: {
       kind: "Sign in",
       owner: "managed",
-      what: "Identity Aware Proxy lets only Hybridge Google accounts reach the service. The app still verifies Google's signed header on every request and matches the domain exactly, never as a suffix.",
-      fails: "A wrong audience setting would refuse every sign in, so the deploy reads the setting back and stops if it did not land.",
-      source: "apps/portal/lib/auth/iap.ts:37",
+      what: "Identity Platform behind the portal's own sign in: Google, an email link, or an email or username and a password. Staff use their Google work account. Signing a surgical plan asks for a sign in from the last 15 minutes.",
+      source: "apps/portal/lib/auth/flows.ts:303",
     },
-    relay: {
-      kind: "My service",
-      owner: "mine",
-      what: "Launchpad's request relay, in another project, keeps the one list every Hybridge app writes feature requests to. The portal forwards each call with its own Google ID token and the person IAP verified, nothing the browser says about itself.",
-      source: "apps/portal/lib/featureRequests/relay.ts",
+    gemini: {
+      kind: "Managed model",
+      owner: "managed",
+      what: "Gemini on Vertex reads a filled out Rx PDF into the cart and a surgical report into the order form. A Flash model by default, and every answer is checked against the portal's own catalog before it lands.",
+      source: "apps/portal/lib/ai/vertex.ts:18",
     },
     firestore: {
       kind: "Managed database",
       owner: "managed",
-      what: "One generic document store under a portal_ prefix, in the same database as the parked duplicate list, so the two never mix. A small codec wraps arrays inside arrays, which Firestore refuses.",
+      what: "One document store under a portal_ prefix: cases, Rx, chats, the alert outbox and the MagicTouch outbox. A small codec wraps arrays inside arrays, which Firestore refuses.",
       source: "apps/portal/lib/store/firestoreCodec.ts",
     },
-    seed: {
-      kind: "Sample data",
-      owner: "mine",
-      what: "One made up practice with its cases, invoices and messages. A version number decides when the live store is cleared and filled again, and a script fills it before anyone visits.",
-      source: "apps/portal/lib/app.ts",
+    files: {
+      kind: "Managed storage",
+      owner: "managed",
+      what: "A private bucket for what people send: photos, PDFs, scans and design files up to 500 MB. Over 20 MB the browser uploads straight to it through a session the portal opens.",
+      source: "apps/portal/lib/files/rules.ts:32",
     },
   },
   breaks: [
     { title: "Firestore refuses a shape", body: "The laptop store took arrays inside arrays and Firestore did not, so the first revision failed its first visit. A codec wraps them now, and a live round trip test proves it.", source: "apps/portal/lib/store/firestoreCodec.ts" },
-    { title: "The sample fill fails", body: "A failed fill is not cached. The next request tries again instead of serving an empty portal until a restart.", source: "apps/portal/lib/app.ts:73" },
-    { title: "The IAP audience is wrong", body: "Every sign in would be refused. The deploy reads the setting back and stops with a plain message if it did not land.", source: "scripts/deploy-portal.sh:79" },
+    { title: "MagicTouch is slow or down", body: "A send waits at most three seconds, then carries on. The job stays in the outbox and tries again at one minute, ten minutes and an hour before the lab sees it as failed, with Retry.", source: "apps/portal/lib/magictouch/sync/outbox.ts:19" },
+    { title: "A redirect ate the logos", body: "The one address redirect also caught the image optimizer's own fetch, so every logo broke. Static files skip it now, and a test loads the proxy as production.", source: "apps/portal/lib/auth/publicPaths.ts:41" },
   ],
   tuned: [
-    { title: "Scale to zero", body: "No minimum instances, at most three, 512 MiB each. A portal on sample data should cost nothing while nobody looks.", source: "scripts/deploy-portal.sh:72" },
-    { title: "One store, two homes", body: "Memory on a laptop, Firestore when deployed, behind one small interface. Screens never touch the store directly.", source: "apps/portal/lib/store/types.ts" },
-    { title: "Uploads stream through", body: "Feature request files up to 25 MB pass to the relay as the stream they arrive as, never read into memory.", source: "apps/portal/lib/featureRequests/relay.ts" },
+    { title: "Scale to zero", body: "No minimum instances, at most three, 512 MiB each. A preview should cost nothing while nobody looks.", source: "scripts/deploy-portal.sh:307" },
+    { title: "Flash first for PDFs", body: "The PDF readers start on a Flash model to keep each read cheap. A bigger model is one setting away, with no code change.", source: "apps/portal/lib/ai/vertex.ts:18" },
+    { title: "Big files skip the server", body: "Over 20 MB the browser sends a file straight to the bucket, up to 500 MB. Downloads stream with byte ranges, so a video seeks.", source: "apps/portal/lib/files/rules.ts:25" },
   ],
   guards: [
-    { title: "One domain, matched exactly", body: "The app verifies IAP's signed header on every request and compares the domain after the last @, never as a suffix.", source: "apps/portal/lib/auth/iap.ts:37" },
-    { title: "No forged names to Launchpad", body: "The person comes from the verified IAP identity only. Authorization, cookies and relay headers from the browser are dropped.", source: "apps/portal/lib/featureRequests/relay.ts:39" },
-    { title: "One Rx per scan case", body: "An Rx for a case that already has one, or that belongs to another practice, is refused with a sentence that says what to do instead.", source: "apps/portal/app/(app)/rx/actions.ts:36" },
+    { title: "Test practice only", body: "On the test environment the portal links, switches on and sends only for the vendor's own test practice, checked when linking and again before every send.", source: "apps/portal/lib/magictouch/client/settings.ts:134" },
+    { title: "Invited doctors only", body: "An outside doctor gets an account only once the lab has added their email, and then sees only their own practice's cases, messages and invoices.", source: "apps/portal/lib/auth/flows.ts:303" },
+    { title: "No patient names in alerts", body: "Emails say what happened and link to the portal. They never carry a patient name or the message text, and a test holds that.", source: "apps/portal/lib/notifications/templates.ts:10" },
   ],
-  // GCP billing export, account 013C47, Oct 1 to 28 2026, net of credits
-  // (project-docs/fde-refresh/costs/by-service.csv). Whole project, shared
-  // with the parked Case Intake app; the portal went live on Oct 28.
+  // project-docs/fde-refresh/costs/2026-11-by-project.csv: hybridge-case-intake,
+  // 0.77 net, 1.07 gross, Nov 1 to 30. Whole project, shared with the parked Case Intake app.
   cost: {
-    total: "$0.06",
-    period: "in October",
-    method: "Measured from the Google Cloud billing export, October 1 to 28, net of credits: six cents for the whole project, which it shares with the parked duplicate list. The portal went live on the 28th, a day still loading when measured, so its own month is not measured yet. Firestore does not show up at all.",
+    total: "$0.77",
+    period: "in November",
+    method: "Measured from the Google Cloud billing export for November 2026, net of credits, for the whole project, which it shares with the parked duplicate list.",
     parts: [
-      { label: "Secret Manager, the parked app's", usd: 0.05 },
-      { label: "Image registry", usd: 0.01 },
-      { label: "Cloud Run, per request", usd: 0.0 },
+      { label: "Secret Manager", usd: 0.28 },
+      { label: "Vertex AI", usd: 0.25 },
+      { label: "Cloud Run", usd: 0.18 },
+      { label: "Image registry and storage", usd: 0.06 },
     ],
   },
-  // Request driven: no scheduler job in hybridge-case-intake (gcloud scheduler
-  // jobs list, 0 items). One Rx sent: browser, server action, Firestore, back.
+  // Request driven: a doctor sends an Rx (app/(app)/rx/actions.ts:97 queues it for
+  // MagicTouch). The pulse saves it, sends it as a new case, and comes back.
   live: {
     mode: "event",
     label: "A new Rx",
     everySeconds: 14,
-    path: ["people", "ui", "app", "firestore", "app", "ui", "people"],
-    source: "a reviewer sends an Rx on the live preview, on sample data",
+    path: ["people", "ui", "app", "firestore", "app", "crm", "dlcpm", "crm", "app", "ui", "people"],
+    source: "a doctor sends an Rx; for a linked practice it opens a case on the lab system's test environment",
   },
 };
 

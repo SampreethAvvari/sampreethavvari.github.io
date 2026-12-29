@@ -134,9 +134,20 @@ const arch: Architecture = {
     { title: "Patient fields dropped first", body: "Case numbers, patient and practice names, addresses and phones are dropped at parse time, listed by name, before anything reaches BigQuery.", source: "packages/pipeline/dsr_pipeline/parsers.py:54" },
     { title: "Every number checked", body: "A number in Gemini's paragraph that is missing from the payload, in any reasonable rounding, rejects it. So does a claim the spec tested and found unsupported.", source: "packages/pipeline/dsr_pipeline/narrative.py:209" },
   ],
-  // Billing export for this project's account has 0 rows (enabled 2026-10-28):
-  // project-docs/fde-refresh/costs/by-project.csv. No measured month yet.
-  cost: null,
+  // project-docs/fde-refresh/costs/2026-11-by-project.csv and 2026-11-by-service.csv:
+  // hybridge-dsr 1.15 net, Nov 1 to 30. Cloud Run 0.56, Artifact Registry 0.38,
+  // KMS 0.13, Cloud Scheduler 0.05, Vertex AI 0.04; the last part is the remainder
+  // of the project total, since each service row is rounded on its own.
+  cost: {
+    total: "$1.15",
+    period: "in November",
+    method: "Measured from the Google Cloud billing export, November 1 to 30, net of credits, for the whole project, which holds the pipeline and the dashboard.",
+    parts: [
+      { label: "Cloud Run, pipeline and dashboard", usd: 0.56 },
+      { label: "Image registry", usd: 0.38 },
+      { label: "Keys, scheduler, Gemini", usd: 0.21 },
+    ],
+  },
   // gcloud scheduler jobs list --project hybridge-dsr --location us-central1:
   // dsr-pipeline-daily, "5,20,35,50 6-11 * * 1-5" America/New_York. Every
   // report since Sep 28 came from the 6:20 slot (dsr.job_runs).

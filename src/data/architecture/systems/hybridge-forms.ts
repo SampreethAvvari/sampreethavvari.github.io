@@ -10,18 +10,18 @@ const arch: Architecture = {
   disciplines: ["fde", "sde"],
   post: "/posts/hybridge-forms",
   headline: "Saves website leads and puts them on Monday.",
-  tail: "On Cloud Run and Firestore, $9 in October.",
+  tail: "On Cloud Run and Firestore, $8.39 in November.",
   lede:
     "A patient's answers post from an iframe on our websites to forms-public, which saves them and their delivery jobs in one Firestore write. A private worker, woken at once by Cloud Tasks and every minute by Cloud Scheduler, puts the lead on Monday and sends the email copies.",
   titleBlock: [
     ["System", "Hybridge Forms"],
-    ["Revision", "v2.7.0"],
+    ["Revision", "v2.16.1"],
     ["Live since", "Oct 6, 2026"],
     ["Runs on", "Cloud Run, Firestore"],
     ["Region", "us-east1"],
     ["Checked", "Every night at 2 AM"],
     ["Retries", "1 min, 10 min, 1 hour"],
-    ["Rollback", "previous revision"],
+    ["Deploys", "on merge to main"],
     ["Scale", "1 inquiry : 1 write"],
     ["Drawn by", "S. Avvari"],
   ],
@@ -30,7 +30,9 @@ const arch: Architecture = {
     { value: "0", label: "answers, names, emails or phones in any log line" },
     // per-repo.csv: first commit Sep 30, days_to_shipped_strict 14; Elmwood contact form on it from Oct 14.
     { value: "14", unit: "days", label: "from the first commit to Elmwood's contact form running on it, Oct 14" },
-    { value: "67", unit: "leads", label: "backfilled on Monday with every UTM, the GCLID and the landing page" },
+    // The repo, docs/superpowers/plans/2026-12-08-file-uploads.md committed 12:51 PM ET; Cloud Build
+    // for merge 6e915d7 finished 19:16Z (gcloud builds list): live 2:16 PM ET.
+    { value: "84", unit: "min", label: "from the written plan for file uploads to them live on Dec 8" },
   ],
   svg,
   views: [
@@ -56,7 +58,7 @@ const arch: Architecture = {
     public: {
       kind: "My service",
       owner: "mine",
-      what: "forms-public on Cloud Run, Next.js 16, open to the internet with one instance kept warm. It serves the form pages and checks every send: JSON only, 32 KB at most, its own origin, a signed start token, a honeypot and a rate limit. It holds no Monday token and cannot send email.",
+      what: "forms-public on Cloud Run, Next.js 16, open to the internet with one instance kept warm. It serves the form pages and checks every send: JSON only, 32 KB at most, its own origin, a signed start token, a honeypot and a rate limit. Attached files upload on their own path, checked by their first bytes, to a private bucket that deletes each one after 30 days. It holds no Monday token and cannot send email.",
       fails: "If Firestore does not answer in time, the same record goes to the fallback bucket and the patient still sees sent.",
       source: "packages/core/src/submit.ts:163",
     },
@@ -90,7 +92,7 @@ const arch: Architecture = {
     worker: {
       kind: "My service",
       owner: "mine",
-      what: "forms-worker on Cloud Run, private: only the scheduler and the wake account may call it. It claims due jobs in transactions, creates the Monday lead, adds an answers PDF when the form asks for one, and sends the email copies.",
+      what: "forms-worker on Cloud Run, private: only the scheduler and the wake account may call it. It claims due jobs in transactions, creates the Monday lead, adds an answers PDF when the form asks for one, and sends the email copies with any attached files.",
       fails: "A failed delivery retries after 1 minute, 10 minutes and 1 hour. The fourth failure stops it and emails the developers the form and the patient, never the answers.",
       source: "packages/core/src/delivery/jobs.ts:16",
     },
@@ -104,7 +106,7 @@ const arch: Architecture = {
     gmail: {
       kind: "Google Workspace",
       owner: "outside",
-      what: "Email copies to each form's recipients, and an optional email back to the person who sent the form. The worker has no key file: it signs in through a delegation for the one gmail.send scope.",
+      what: "Email copies to each form's recipients, the only place attached files go, and an optional email back to the person who sent the form. The worker has no key file: it signs in through a delegation for the one gmail.send scope.",
       source: "packages/core/src/delivery/gmail.ts:1",
     },
     admin: {
@@ -128,24 +130,25 @@ const arch: Architecture = {
   tuned: [
     { title: "Wake now, sweep as backup", body: "A Cloud Tasks wake sends a lead right after the save. The minute sweep stays as the safety net and the retry clock.", source: "packages/core/src/delivery/wake.ts:1" },
     { title: "Answers and jobs, one write", body: "The inquiry and its delivery jobs are created together, create only, so a retried send makes neither twice.", source: "packages/core/src/submit.ts:151" },
-    { title: "One warm public instance", body: "forms-public keeps one instance running, so the first patient of the morning never waits on a cold start. It is $7.14 of the $8.62 measured in October.", source: "scripts/deploy.sh:794" },
+    { title: "One warm public instance", body: "forms-public keeps one instance running, so the first patient of the morning never waits on a cold start. Cloud Run was $7.19 of the $8.39 measured in November.", source: "scripts/deploy.sh:794" },
   ],
   guards: [
     { title: "Answers never reach logs", body: "The logger drops 18 field names, answers, email, phone, name and ip among them, and any value that is not plain text, a number or a boolean. Cloud Run request logs for both apps are excluded.", source: "packages/core/src/log.ts:24" },
     { title: "Public side cannot send", body: "forms-public holds neither the Monday token nor the right to send email. Only the private worker does, and only two accounts may call it.", source: "docs/security.md:52" },
     { title: "Browsers never reach data", body: "Firestore rules deny every read and write from a browser or phone. A patient's address is stored only as a salted hash.", source: "firestore.rules:8" },
   ],
-  // GCP billing export, account 013C47, Oct 1 to 28 2026, net of credits
-  // (project-docs/fde-refresh/costs/by-service.csv). Partial: first cost Oct 6.
+  // GCP billing export, November 2026, net of credits
+  // (project-docs/fde-refresh/costs/2026-11-by-project.csv and 2026-11-by-service.csv).
+  // forms-public keeps one warm instance (minScale 1, checked 2026-12-29).
   cost: {
-    total: "$9",
-    period: "in October",
-    method: "Measured from the Google Cloud billing export, October 1 to 28, net of credits. A partial month: the first cost landed October 6. One warm public instance is $7.14 of it.",
+    total: "$8.39",
+    period: "in November",
+    method: "Measured from the Google Cloud billing export for November, net of credits. Cloud Run is most of it, since one public instance stays warm.",
     parts: [
-      { label: "Cloud Run, one warm instance plus requests", usd: 7.74 },
-      { label: "Cloud Build", usd: 0.51 },
-      { label: "Secret Manager", usd: 0.23 },
-      { label: "Scheduler, Firestore, storage, registry", usd: 0.14 },
+      { label: "Cloud Run, one warm instance plus requests", usd: 7.19 },
+      { label: "Cloud Build", usd: 0.57 },
+      { label: "Secret Manager", usd: 0.38 },
+      { label: "Scheduler, registry, Firestore", usd: 0.24 },
     ],
   },
   live: {

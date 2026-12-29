@@ -18,16 +18,15 @@ import { profilePageNode, faqNode } from "../utils/seo";
 // /architecture with the filters.
 const archShown = archAll.slice(0, 3);
 
-// Four numbers under the hero, each a link to where it is proven. Sources:
-// the reconciliation post; the capacity planner post (planned from daily);
-// Doc Coach's 471 scored consults and NPC Coach's 690 graded calls
-// (BigQuery, 2026-10-29); the platform post's service count (gcloud
-// listings, 2026-10-29).
+// Three numbers under the hero, each a link to where it is proven. Sources,
+// read 2026-12-29: Launchpad's feature_requests in Firestore (91 marked done
+// since Oct 26, median 0.9 days from filing to done); the capacity planner
+// post (planned from daily); gcloud listings for the live service count
+// (project-docs/fde-refresh/NUMBERS-dec2026.md).
 const heroProof = [
-  { value: "70 hrs", label: "a week back for the insurance team", href: "/posts/reconciliation" },
+  { value: "Under a day", label: "from a staff request to done, the median of 91 since October", href: "/posts/launchpad" },
   { value: "3 offices", label: "plan their doctors in the capacity planner every day", href: "/posts/capacity-planner" },
-  { value: "1,161", label: "doctor consults and patient calls graded", href: "/architecture/doc-coach" },
-  { value: "45", label: "services live on Google Cloud, one engineer", href: "/posts/platform" },
+  { value: "50", label: "services live on Google Cloud", href: "/posts/platform" },
 ];
 
 // A cover only renders when its file exists, so a project whose art is still
@@ -68,16 +67,38 @@ const strip = [
     line: "Every system at the practice named a patient differently. Now there is one row per patient, every record one click away.",
     href: "/posts/patient-dashboard",
     img: "/patient-dashboard.png",
-    badge: "New",
     year: "2026",
     lead: true,
+  },
+  {
+    title: "Smile Design",
+    line: "Our own smile design app, Android first and on the web, replacing a vendor's iPhone only one. In Play testing.",
+    href: "/posts/smile-design",
+    img: "/smile-design.png",
+    badge: "New",
+    year: "2026",
+  },
+  {
+    title: "Doctor Portal",
+    line: "Doctors add the Rx to the case their scan opened, so the lab sees one case per scan. On the lab system's test environment.",
+    href: "/posts/doctor-portal",
+    img: "/doctor-portal.png",
+    badge: "New",
+    year: "2026",
+  },
+  {
+    title: "QLaws Drafting Agent",
+    line: "A LangGraph agent that drafts legal forms from a deal's terms, with code filling every value. On staging at QLaws.",
+    href: "/posts/qlaws-drafting-agent",
+    img: "/qlaws-drafting-agent.png",
+    badge: "New",
+    year: "2026",
   },
   {
     title: "Capacity Planner",
     line: "Places doctors and assistants across three offices from our Denticon mirror, every minute.",
     href: "/posts/capacity-planner",
     img: "/capacity-planner.png",
-    badge: "New",
     year: "2026",
   },
   {
@@ -106,7 +127,6 @@ const strip = [
     line: "Every website lead form now runs in our own cloud and lands straight in Monday.",
     href: "/posts/hybridge-forms",
     img: "/hybridge-forms.png",
-    badge: "New",
     year: "2026",
   },
   {
@@ -123,6 +143,9 @@ const projectCount = info.projects.length;
 // record, so the landing page never says more than the projects page does.
 const RECORD: Record<string, string> = {
   "Patient Dashboard": "Patient Dashboard",
+  "Smile Design": "Smile Design",
+  "Doctor Portal": "Doctor Portal",
+  "QLaws Drafting Agent": "QLaws Drafting Agent",
   "Capacity Planner": "Capacity Planner",
   "Doc Coach": "Doc Coach, Consultation QA Pipeline",
   "NPC Coach": "NPC Coach",
@@ -181,11 +204,11 @@ const faq = [
   },
   {
     q: "What has Sampreeth built at Hybridge Implants?",
-    a: "The tools staff use every day: a capacity planner that syncs the practice system every minute, a treatment estimator, Doc Coach and NPC Coach, which grade recorded doctor consults and new patient calls, lead forms, a marketing warehouse Claude can query, and previews of both rebuilt public websites. Each one has its own architecture drawing.",
+    a: "The tools staff use every day: a capacity planner that syncs the practice system every minute, a treatment estimator, Doc Coach and NPC Coach, which grade recorded doctor consults and new patient calls, lead forms, and a marketing warehouse Claude can query. Newer: a doctor portal for the lab, a smile design app built with the engineer Sampreeth manages, and payment reminders for the lab. Each one has its own architecture drawing.",
   },
   {
     q: "What has the work changed for the business?",
-    a: "About 70 hours a week back for the insurance team, 1,161 doctor consults and patient calls graded, and a capacity planner all three offices plan their doctors in every day.",
+    a: "About 70 hours a week back for the insurance team, 609 doctor consults and 970 patient calls graded, a capacity planner all three offices plan their doctors in every day, and staff requests done in under a day at the median.",
   },
   {
     q: "What does a forward deployed engineer do?",
@@ -193,7 +216,7 @@ const faq = [
   },
   {
     q: "How much do these systems cost to run?",
-    a: "The six Google Cloud projects with billing history cost $132 from October 1 to 28, 2026, read from the billing export. Each architecture page shows its own cost and what was tuned to get there.",
+    a: "Every Hybridge project on Google Cloud together cost $406 in November 2026, the first month the billing export measured all of them. Each architecture page shows its own cost and what was tuned to get there.",
   },
   {
     q: "Is Sampreeth Avvari the same person as Sampreeth Sharma?",
@@ -239,7 +262,7 @@ const sky = Array.from({ length: 6 }, (_, i) => ({
           <span class="t-tail">I ship in the room.</span>
         </h1>
         <p class="t-lede hero-lede">
-          The only engineer at a three office dental implant practice, and co-CTO at QLaws, a legal AI company. I find the problem next to the people who have it, build the fix, and run it in production. I also make films.
+          The first engineer at a three office dental implant practice, now leading a small team, and co-CTO at QLaws, a legal AI company. I find the problem next to the people who have it, build the fix, and run it in production. I also make films.
         </p>
         <ul class="hero-proof" aria-label="In numbers">
           {heroProof.map((p) => (
@@ -657,7 +680,7 @@ const sky = Array.from({ length: 6 }, (_, i) => ({
               )}
             </div>
             <div class="teach-body">
-              <span class="badge">{g.pages ? `PDF · ${g.pages} pages` : "PDF"}</span>
+              <span class="badge">{g.type === "pdf" ? (g.pages ? `PDF · ${g.pages} pages` : "PDF") : g.type === "blog" ? "Blog" : "Video"}</span>
               <h3 class="t-h3 mt-4">{g.title}</h3>
               <p class="t-small mt-2">{g.description}</p>
               <span class="tlink mt-auto pt-5">Read it <Icon name="arrow-right" size={14} /></span>
@@ -747,11 +770,12 @@ const sky = Array.from({ length: 6 }, (_, i) => ({
     .hero-title, .hero-title .t-tail { white-space: nowrap; }
   }
   .hero-lede { margin-top: 22px; max-width: 34rem; }
-  /* Proof under the promise: four numbers, each a link to where it is shown.
-     Hairline dividers, no boxes, so it reads as one line of evidence. */
+  /* Proof under the promise: three numbers, each a link to where it is shown.
+     Hairline dividers, no boxes, so it reads as one line of evidence. On a
+     phone each number is its own row, so no number sits alone. */
   .hero-proof {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: 1fr;
     gap: 0;
     margin: 28px 0 0;
     padding: 0;
@@ -759,21 +783,16 @@ const sky = Array.from({ length: 6 }, (_, i) => ({
     max-width: 40rem;
     border-top: 1px solid var(--line);
   }
-  @media (min-width: 720px) { .hero-proof { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
   .hero-proof li { border-bottom: 1px solid var(--line); }
+  .hero-proof a { display: flex; flex-direction: row; align-items: baseline; gap: 14px; padding: 14px 0 12px; text-decoration: none; color: inherit; }
+  .hero-proof a b { flex: 0 0 8.5rem; }
   @media (min-width: 720px) {
+    .hero-proof { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .hero-proof li { border-bottom: 0; }
     .hero-proof li + li { border-left: 1px solid var(--line); }
-  }
-  @media (max-width: 719px) { .hero-proof li:nth-child(even) { border-left: 1px solid var(--line); } }
-  .hero-proof a { display: flex; flex-direction: column; gap: 6px; padding: 16px 16px 14px 0; text-decoration: none; color: inherit; }
-  .hero-proof li + li a { padding-left: 16px; }
-  /* Scoped styles add an attribute to every element in a selector, so the
-     reset needs the same shape (li + li) to outweigh the rule above; without
-     it the third number sat 16px in from the first. */
-  @media (max-width: 719px) {
-    .hero-proof li:nth-child(odd) a,
-    .hero-proof li + li:nth-child(odd) a { padding-left: 0; }
+    .hero-proof a { flex-direction: column; gap: 6px; padding: 16px 16px 14px 0; }
+    .hero-proof a b { flex: none; }
+    .hero-proof li + li a { padding-left: 16px; }
   }
   .hero-proof b { font-size: clamp(1.375rem, 2.2vw, 1.75rem); font-weight: 600; letter-spacing: -0.035em; line-height: 1; color: var(--ink); font-variant-numeric: tabular-nums; }
   .hero-proof span { font-size: 0.75rem; line-height: 1.4; color: var(--ink-faint); transition: color 150ms var(--ease-glass); }

@@ -90,6 +90,6 @@ As of October 29, 98.6 percent of matches came from the staff's own link and the
 
 Three people get the 6:30 email: our marketing lead, a marketing teammate and me. Each gets a summary and <span class="egg" tabindex="0" data-egg="One tab per source, plus a summary. Coffee is not in the warehouse yet.">11 source tabs</span>, each saying where its rows came from and when they were pulled. The same three ask Claude through the [connector](/posts/data-connector), which logged 480 tool calls from October 23 to 29. On October 29 all nine daily direct sources had landed by the afternoon, and the Monday eval scored 21 of 22 on October 26.
 
-Cost is not measured yet. The billing export for this project switched on October 28, 2026, so there is no measured month. I have no number for how long the old spreadsheet answer took or how often the email gets opened. Streaming TV delivery after early October waits on the agency loading the new platform into TapClicks.
+The project cost $23.86 in November, BigQuery $11.49 of it, shared with the Data connector and the status page. I have no number for how long the old spreadsheet answer took or how often the email gets opened. Streaming TV delivery after early October waits on the agency loading the new platform into TapClicks.
 
 What I would keep: the `match_method` column. When a number looks wrong, the first question is how the rows were joined, and the answer is one GROUP BY away.

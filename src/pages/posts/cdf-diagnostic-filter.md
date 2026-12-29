@@ -82,6 +82,6 @@ A 429, 5xx or timeout gets up to three tries on the same model, with a 2 to 20 s
 
 ## Where it landed
 
-Patients at all three offices fill in the intake before a consult. Each office's list is read at send time, so changing a recipient needs no deploy. I have not measured how often staff run the panorex read. The billing export for this project only switched on October 28, so there is no measured month of cost yet. Tooth numbering is still an open evaluation, because no ready to run open model for it exists.
+Patients at all three offices fill in the intake before a consult. Each office's list is read at send time, so changing a recipient needs no deploy. I have not measured how often staff run the panorex read. The surveys and renderer it runs in share a project with the CDF dashboard and the Denticon sync, which cost $128.90 in November. Tooth numbering is still an open evaluation, because no ready to run open model for it exists.
 
 What I would keep: make every failure loud and every retry safe.

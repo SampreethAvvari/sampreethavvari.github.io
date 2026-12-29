@@ -77,6 +77,6 @@ While any step is missing it answers 500 and the queue comes back, ten tries fro
 
 Every intake and experience survey from the three offices goes through it, and so does the CDF dashboard's Regenerate button.
 
-Its cost is not measured: the billing export for its project only switched on Oct 28, 2026. I have not counted deliveries from the logs either.
+Its project cost $128.90 in November, shared with the CDF dashboard, the Denticon sync and the surveys. I have not counted deliveries from the logs either.
 
 What I would keep: record each step as it lands, and make every retry read that record first.

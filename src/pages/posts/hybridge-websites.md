@@ -1,8 +1,8 @@
 ---
-title: "Two Hybridge websites rebuilt in a day, both previewing on Cloud Run"
+title: "Two Hybridge websites rebuilt in a day and previewed on Cloud Run"
 date: "2026-10-29"
 layout: ../../layouts/PostLayout.astro
-description: "The patient site and the lab site, rebuilt in the premium lab look by parallel page agents with a marketing review, checked at 1440 and 390 and previewing on Cloud Run."
+description: "The patient site and the lab site, rebuilt in the premium lab look by parallel page agents with a marketing review, checked at 1440 and 390 and previewed on Cloud Run."
 img_path: "/hybridge-websites.png"
 architecture: "hybridge-website"
 img_alt: "The rebuilt Hybridge patient and lab websites"
@@ -26,11 +26,11 @@ facts:
   - label: "Outcome"
     value: "The patient home page went from 13.7 screens of scroll at 1440 to 7.0 after a marketing review."
   - label: "Runs on"
-    value: "Two prerendered Cloud Run services that scale to zero, in the website's own Google Cloud project."
+    value: "Two prerendered Cloud Run services that scaled to zero, in the website's own Google Cloud project."
   - label: "Built"
     value: "20 minutes from the first commit to the patient site's first preview on Cloud Run, October 28, 2026."
   - label: "Status"
-    value: "Previews on Cloud Run, not yet on their public domains; every page carries noindex."
+    value: "Previews switched off since November 24, 2026, my call to pause them."
 ---
 
 ## The problem
@@ -92,10 +92,8 @@ import('./arch-viewer.js')
 
 ## Where it landed
 
-Both sites are previews on Cloud Run and are not on their public domains yet. Every page carries noindex, and the forms show what they would send and send nothing. They exist for the team to review. I have no visitor numbers.
+Both sites ran as previews on Cloud Run for the team to review. Every page carried noindex, and the forms showed what they would send and sent nothing. I switched both previews off on November 24, 2026. That was my call to pause them. Neither went to its public domain, and I have no visitor numbers.
 
-Cost is not measured. The billing export for the website's project only switched on October 28, 2026, so there is no measured month yet. Both services scale to zero.
-
-Before either replaces a live site: wire the forms to real intake, move the lab's legal texts over, redirect the remaining live addresses (the lab site already redirects 21), then lift noindex and point the domains.
+The website's project cost $0.65 on Google Cloud from November 1 to 24, and $0.54 of that was the image model making art. Both services scaled to zero.
 
 What I would keep: write the rules file before the first page, and read each page at 1440 and 390 before anyone else does.

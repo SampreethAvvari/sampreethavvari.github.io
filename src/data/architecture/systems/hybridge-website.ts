@@ -5,7 +5,7 @@ const arch: Architecture = {
   slug: "hybridge-website",
   rank: 130,
   status: "preview",
-  statusNote: "Preview on Cloud Run",
+  statusNote: "Preview switched off since Nov 24",
   name: "Hybridge Patient Website",
   project: "Hybridge Websites",
   kind: "system",
@@ -116,9 +116,19 @@ const arch: Architecture = {
     { title: "Touch parity", body: "Every hover style sits behind a fine pointer query, and anything hover shows also opens with one tap.", source: "CLAUDE.md:300" },
     { title: "Hidden from search", body: "Every page carries noindex and robots.txt blocks crawlers until the site replaces the live one.", source: "docs/DEPLOY.md:27" },
   ],
-  // hybridge-website bills to account 01CA21, whose export was switched on
-  // Oct 28, 2026 and has 0 rows (project-docs/fde-refresh/costs/by-project.csv).
-  cost: null,
+  // project-docs/fde-refresh/costs/2026-11-by-project.csv: hybridge-website 0.65 net,
+  // Nov 1 to 24 (previews switched off Nov 24). By service (2026-11-by-service.csv):
+  // Vertex AI 0.54, Artifact Registry 0.10; the last cent is rows under a cent each.
+  cost: {
+    total: "$0.65",
+    period: "in November",
+    method: "Measured from the Google Cloud billing export, November 1 to 24, net of credits, for the whole project, which the patient site and the lab site share. Both previews were switched off on November 24.",
+    parts: [
+      { label: "Vertex AI, the image model", usd: 0.54 },
+      { label: "Image registry", usd: 0.1 },
+      { label: "Other lines, under a cent each", usd: 0.01 },
+    ],
+  },
   // Request driven: Cloud Scheduler is not enabled in hybridge-website. One page
   // open: the visitor asks, the browser fetches prerendered HTML, the page shows.
   live: {

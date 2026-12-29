@@ -10,8 +10,8 @@ architecture: "doc-coach"
 tag: "MLOps"
 tone: "emerald"
 stats:
-  - value: "471"
-    label: "consults scored live from May 19 to Oct 28 across Rochester, Buffalo and Syracuse"
+  - value: "609"
+    label: "consults scored live from May 19 to Dec 29 across Rochester, Buffalo and Syracuse"
     tone: "emerald"
   - value: "2.7 min"
     label: "median from transcript to sent report in October, and 9 in 10 under 3.8"
@@ -27,7 +27,7 @@ facts:
   - label: "Who uses it"
     value: "Doctors, treatment coordinators and the CEO get each report; coordinators also get the chart note."
   - label: "Outcome"
-    value: "471 consults scored live from May 19 to October 28 across Rochester, Buffalo and Syracuse; the October median from transcript to report was 2.7 minutes."
+    value: "609 consults scored live from May 19 to December 29 across Rochester, Buffalo and Syracuse; the October median from transcript to report was 2.7 minutes."
   - label: "Runs on"
     value: "Cloud Run, Firestore and Gemini 2.5 Pro, started by a Zoom webhook."
   - label: "Built"
@@ -84,9 +84,9 @@ A response that did not finish cleanly is never accepted, even when it happens t
 
 ## Where it landed
 
-From May 19 to October 28 it scored 471 consults live across Rochester, Buffalo and Syracuse. In October the median consult went from transcript to sent report in 2.7 minutes, and nine in ten took under 3.8. Doctors, TCs and the CEO get the report, TCs get the chart note, and every Monday the scores become report cards.
+From May 19 to December 29 it scored 609 consults live across Rochester, Buffalo and Syracuse. In October the median consult went from transcript to sent report in 2.7 minutes, and nine in ten took under 3.8. Doctors, TCs and the CEO get the report, TCs get the chart note, and every Monday the scores become report cards.
 
-Cost is not measured yet. The billing export for this project only switched on October 28, 2026, so there is no measured month. Since October 29 the warm instance only runs 7 AM to 7 PM.
+In November the project cost $45.55 on Google Cloud: $32.38 of Cloud Run, which since October 29 keeps one instance warm only from 7 AM to 7 PM, and $12.44 of Gemini.
 
 I have not measured whether the reports change how consults go. The dashboard joins scores to case outcomes, but there is no clean before and after to quote.
 

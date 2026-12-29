@@ -26,12 +26,12 @@ const arch: Architecture = {
     ["Drawn by", "S. Avvari"],
   ],
   readouts: [
-    // BigQuery SELECT on npc_ops.call_manifest, calls dated Oct 1 to 31 2026, n = 177:
-    // scored_at minus (call start + duration), median 13.9 minutes.
-    { value: "14", unit: "min", label: "median from hang up to a graded call, across 177 in October" },
+    // BigQuery SELECT on npc_ops.call_manifest, calls dated Dec 1 to 28 2026, n = 150:
+    // scored_at minus (call start ET + duration), median 12.6 minutes, 0 negatives.
+    { value: "12.6", unit: "min", label: "median from hang up to a graded call, across 150 in December" },
     { value: "1", unit: "poll", label: "at a time, held by a Firestore lease since reports went out twice" },
-    // BigQuery SELECT on npc_ops.call_manifest, all rows (first call date Jun 17 2026).
-    { value: "690", label: "calls graded out of 28,745 recordings read from June 17 to October 29" },
+    // BigQuery SELECT on npc_ops.call_manifest, score not null, call_date Jun 17 to Dec 28 2026.
+    { value: "970", label: "calls graded on the NPC lines from June 17 to December 28" },
     // per-repo.csv first commit Jun 2; npc-poller job created Jun 18 5:25 AM ET, first transcription 00:21 ET Jun 18.
     { value: "16", unit: "days", label: "from the first commit on Jun 2 to grading live calls on Jun 18" },
   ],
@@ -110,9 +110,9 @@ const arch: Architecture = {
     webapp: {
       kind: "My app",
       owner: "mine",
-      what: "FastAPI and React behind Google sign in for the practice domain. Every graded call with its report, transcript and recording, trends per NPC, and an x that takes a call out of every average.",
+      what: "FastAPI and React behind Google sign in for the practice domain, in the Hybridge look. All calls pages 50 at a time, newest first, and a single call is read by its id. Every graded call has its report, transcript and recording, with trends per NPC and an x that takes a call out of every average.",
       fails: "Recording playback and the email button are best effort. If either is missing, only that route answers 404 and the rest of the page works.",
-      source: "src/webapp/service.py:341",
+      source: "src/webapp/routers/calls.py:471",
     },
   },
   breaks: [
@@ -122,7 +122,7 @@ const arch: Architecture = {
   ],
   tuned: [
     { title: "Names before network calls", body: "A file name already in the table is skipped before any SFTP stat. Before this, a run made about 7,700 stat calls and could outlast the five minute schedule.", source: "src/processor/poller.py:101" },
-    { title: "Filter before transcribing", body: "Lines off the allow list, call park files and calls under 60 seconds never reach a model. Of 28,745 recordings, 3,334 were ever transcribed.", source: "src/processor/poller.py:127" },
+    { title: "Filter before transcribing", body: "Lines off the allow list, call park files and calls under 60 seconds never reach a model. Only calls over a minute on an NPC line are transcribed.", source: "src/processor/poller.py:127" },
     { title: "Math outside the model", body: "Gemini returns six integers and three gate answers. A Python function does the 40/40/20 sum, so the same verdict always gives the same score.", source: "src/score/formula.py:1" },
   ],
   guards: [
@@ -130,8 +130,9 @@ const arch: Architecture = {
     { title: "Pinned SFTP host key", body: "The poller checks the server's key fingerprint before it logs in and refuses a mismatch.", source: "src/ingest_sftp/sftp_client.py:24" },
     { title: "Signed remove links", body: "The remove button in each email is a signed link for that one call. Opening it changes nothing; only the page's own POST removes the call, so mail scanners are harmless.", source: "src/delivery/remove_link.py:1" },
   ],
-  // hybridge-npc-prod bills to its own account. Its billing export was switched on
-  // Oct 28 2026 and has no rows yet (project-docs/fde-refresh/costs/by-project.csv).
+  // Not measured: the project's November bill ($113, billing export) also
+  // carries Veo, Lyria, image and text to speech work for other things and
+  // one off Gemini runs, with no label to split the coach out.
   cost: null,
   live: {
     mode: "interval",

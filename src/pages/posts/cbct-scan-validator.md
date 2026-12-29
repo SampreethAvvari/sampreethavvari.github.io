@@ -1,6 +1,6 @@
 ---
 demo: /demos/scan-validator
-title: "A dental CT scan checker in 37 days, on CPU, for $62 in October"
+title: "A dental CT scan checker in 37 days, on CPU, for $17 in November"
 date: "2026-05-02"
 layout: ../../layouts/PostLayout.astro
 description: "A vendor quoted a six figure build to flag bad dental CT scans. I built the checker in house in 37 days. It runs on CPU. Our testing team checks it on real studies."
@@ -16,8 +16,8 @@ stats:
   - value: "26 of 30"
     label: "bad studies the testing team found that the review app's model also flagged, Aug 19 to Oct 28"
     tone: "blue"
-  - value: "$62"
-    label: "on Google Cloud from October 1 to 28, measured, against a six figure vendor quote plus a monthly fee"
+  - value: "$17"
+    label: "on Google Cloud in November 2026, measured, against a six figure vendor quote plus a monthly fee"
     tone: "cyan"
 facts:
   - label: "Problem"
@@ -29,7 +29,7 @@ facts:
   - label: "Runs on"
     value: "Cloud Run CPU with an OpenVINO encoder, woken by Eventarc, plus a small SFTP VM."
   - label: "Cost"
-    value: "$62 on Google Cloud from October 1 to 28, 2026, measured, against a six figure vendor quote plus a monthly fee."
+    value: "$17 on Google Cloud in November 2026, measured, against a six figure vendor quote plus a monthly fee."
   - label: "Status"
     value: "Testing on real scans; no real lab case has gone through it yet."
 ---
@@ -92,7 +92,7 @@ The validator has been deployed since April 22 and on v0.6.1 since May 1, tested
 
 The testing team uses the review app. Since August 19, our testing team has uploaded 123 studies on 38 different days and recorded the true answer on 103. Of the 30 they marked bad, the review app's model had flagged 26. It also flagged 44 of the 73 good ones. That model is separate from the validator's, and its threshold was set to catch about nine in ten bad scans. 90 reviewed studies have joined the training pool.
 
-It cost $62 on Google Cloud from October 1 to 28, measured. About three quarters of that was the training ETL, which woke every 5 minutes on 4 CPUs and 16 GiB, 53,086 runs since April. On October 28 I moved it to once a day at 6 AM. The drop is not measured yet.
+From October 1 to 28 it cost $62, about three quarters of it the training ETL, which woke every 5 minutes on 4 CPUs and 16 GiB. On October 28 I moved it to once a day at 6 AM. In November the whole project cost $17.33, and all its Cloud Run came to $0.26.
 
 Not measured: rescans avoided and designer hours saved. Those need real lab cases flowing through.
 

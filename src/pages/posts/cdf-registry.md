@@ -85,6 +85,6 @@ A window over 10,000 rows answers 413, and a change set over 5,000 tells the cal
 
 Two apps read the registry: the estimator's landing page, the first screen every coordinator sees, and the planner, which reads the book and the provider list every minute.
 
-Its cost is not measured: the billing export for the CDF's project only switched on Oct 28, 2026. I have not counted requests either.
+The CDF's project cost $128.90 in November, shared by the dashboard, the Denticon sync, the PDF renderer and the surveys. I have not counted requests either.
 
 What I would keep: a route that refuses what it cannot answer correctly. An empty answer that looks valid is the one a caller acts on.

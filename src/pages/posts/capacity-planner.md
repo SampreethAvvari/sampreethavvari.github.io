@@ -28,7 +28,7 @@ facts:
   - label: "Runs on"
     value: "Cloud Run and Cloud SQL Postgres, reading our Denticon mirror every minute through the CDF, with no way to write back."
   - label: "Cost"
-    value: "$27 from October 1 to 28, 2026, measured; Cloud Run, which serves the app and runs the minute sync, is $1.29 of it."
+    value: "$29 in November 2026, measured; Cloud Run, which serves the app and runs the minute sync, is $0.94 of it."
   - label: "Built"
     value: "17 days from the first commit on September 11 to production on September 28, 2026."
 ---
@@ -82,7 +82,7 @@ More than half of an office's rows and at least 20 of them, and the whole read r
 
 The operations lead and the office directors plan from it every day. Each tab answers one question: Calendar, Coverage, Needs action, Bandwidth, and since October 20 a Room Board where people and blocks drag between rooms with Undo. A 7 AM email goes to the office directors Monday to Friday with what needs action.
 
-It cost $27 to run from October 1 to 28. The database is nine tenths of that. Cloud Run, which serves the app and runs the sync every minute, cost $1.29.
+It cost $28.74 to run in November. The database is $26.94 of that. Cloud Run, which serves the app and runs the sync every minute, cost $0.94.
 
 I have not measured hours saved. I do not have a before number for how long the workbook took each week. Office hours for each site and categories for 44 appointment types are still waiting on answers.
 

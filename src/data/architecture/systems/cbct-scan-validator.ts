@@ -12,7 +12,7 @@ const arch: Architecture = {
   disciplines: ["mle"],
   post: "/posts/cbct-scan-validator",
   headline: "Flags bad CT scans before design.",
-  tail: "On CPU, for $62 in October.",
+  tail: "On CPU, for $17 in November.",
   lede:
     "The lab's case system exports each CBCT case zip to a small locked down SFTP box, which hands it to the validator. A frozen dental encoder on Cloud Run CPU scores it and sends the verdict PDF back through the same box. A daily job turns labeled scans into training data, and the testing team checks studies in a review app with its own model and scoreboard.",
   titleBlock: [
@@ -130,18 +130,19 @@ const arch: Architecture = {
     { title: "SFTP only, chrooted", body: "The lab's user is locked into its own folder and can only speak SFTP. It gets no shell and no port forwarding.", source: "scripts/sftp-cloud-init.yaml:34" },
     { title: "Write back is a switch", body: "Pushing a verdict into the lab system needs an explicit flag on the service. With the flag off, the validator still scores and reports.", source: "scan_val/inference/dlcpm_writeback.py:41" },
   ],
-  // GCP billing export, account 013C47, Oct 1 to 28 2026, net of credits
-  // (project-docs/fde-refresh/costs/by-service.csv, cloud-run-by-service.csv).
-  // Jobs CPU+memory is all training-etl-sync: drive-sync has been paused since Apr 29.
+  // project-docs/fde-refresh/costs/2026-11-by-project.csv and 2026-11-by-service.csv:
+  // cbct-scan-validation 17.33 net, Nov 1 to 30. Compute Engine 12.08 (the SFTP VM is
+  // the only VM), Artifact Registry 3.24, Cloud Storage 1.50, Cloud Run 0.26,
+  // Secret Manager 0.15, Cloud Scheduler 0.11. Service rows sum to 17.34 (rounding).
   cost: {
-    total: "$62",
-    period: "in October",
-    method: "Measured from the Google Cloud billing export, October 1 to 28, net of credits. About three quarters is the training ETL, which woke every 5 minutes until October 28 and now runs once a day. The drop is not measured yet.",
+    total: "$17",
+    period: "in November",
+    method: "Measured from the Google Cloud billing export, November 1 to 30, net of credits, for the whole project. The always on SFTP VM is most of it. With the training ETL running once a day since October 28, all Cloud Run in the project came to $0.26.",
     parts: [
-      { label: "Cloud Run jobs, the training ETL", usd: 45.54 },
-      { label: "SFTP VM, always on", usd: 11.23 },
-      { label: "Image registry and storage", usd: 4.07 },
-      { label: "Services, secrets, scheduler", usd: 0.92 },
+      { label: "SFTP VM, always on", usd: 12.08 },
+      { label: "Image registry", usd: 3.24 },
+      { label: "Cloud Storage", usd: 1.5 },
+      { label: "Cloud Run, secrets, scheduler", usd: 0.52 },
     ],
   },
   // Event driven: Eventarc trigger cbct-inbox-trigger on object finalized

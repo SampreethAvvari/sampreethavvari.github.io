@@ -118,17 +118,18 @@ const arch: Architecture = {
     { title: "No Denticon credential here", body: "Only the CDF holds one. This project could not write to Denticon even if it tried.", source: "docs/runbook/README.md" },
     { title: "Patient names stay out of logs", body: "The logger redacts patient fields and the query logger is off everywhere. Fixture tests print counts, never values.", source: "docs/architecture/SECURITY.md:59" },
   ],
-  // GCP billing export, account 013C47, Oct 1 to 28 2026, net of credits
-  // (project-docs/fde-refresh/costs/by-service.csv).
+  // project-docs/fde-refresh/costs/2026-11-by-project.csv and 2026-11-by-service.csv:
+  // hybridge-capacity-planner 28.74 net, Nov 1 to 30. Cloud SQL 26.94, Cloud Run 0.94,
+  // Secret Manager 0.65, Cloud Scheduler 0.11, Artifact Registry 0.10.
   cost: {
-    total: "$27",
-    period: "in October",
-    method: "Measured from the Google Cloud billing export, October 1 to 28, net of credits. The always on database is nine tenths of it. Cloud Run, which serves the app and runs the sync every minute, cost $1.29.",
+    total: "$29",
+    period: "in November",
+    method: "Measured from the Google Cloud billing export, November 1 to 30, net of credits. The always on database is most of it. Cloud Run, which serves the app and runs the sync every minute, cost $0.94.",
     parts: [
-      { label: "Cloud SQL, always on", usd: 24.98 },
-      { label: "Cloud Run, per request", usd: 1.29 },
-      { label: "Secret Manager", usd: 0.64 },
-      { label: "Scheduler and image registry", usd: 0.15 },
+      { label: "Cloud SQL, always on", usd: 26.94 },
+      { label: "Cloud Run, per request", usd: 0.94 },
+      { label: "Secret Manager", usd: 0.65 },
+      { label: "Scheduler and image registry", usd: 0.21 },
     ],
   },
   live: {

@@ -24,6 +24,7 @@
         <path id="edge-renderer-app" data-edge-from="renderer" data-edge-to="app" data-edge-label="intake finished" data-edge-key="6" data-edge-id="renderer-app" data-composition-points="585,144;585,280" d="M 585 144 L 585 280" class="a-security" stroke-width="1.5" marker-end="url(#arrowhead-security)"/>
         <path id="edge-app-records" data-edge-from="app" data-edge-to="records" data-edge-label="read, link, audit" data-edge-key="7" data-edge-id="app-records" data-composition-points="585,344;585,480" d="M 585 344 L 585 480" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         <path id="edge-auth-board" data-edge-from="auth" data-edge-to="board" data-edge-label="sign in" data-edge-key="8" data-edge-id="auth-board" data-composition-points="825,144;825,280" d="M 825 144 L 825 280" class="a-security" stroke-width="1.5" marker-end="url(#arrowhead-security)"/>
+        <path id="edge-drive-board" data-edge-from="drive" data-edge-to="board" data-edge-label="folders" data-edge-key="9" data-edge-id="drive-board" data-composition-points="825,480;825,344" d="M 825 480 L 825 344" class="a-dashed" stroke-width="1.5" marker-end="url(#arrowhead-dashed)"/>
         <g id="node-estimator" data-node-id="estimator" data-node-label="Estimator lookup" tabindex="0" role="button" aria-label="Focus Estimator lookup, estimates and stages, Architecture component" aria-pressed="false" data-node-kind="backend" data-node-sublabel="estimates and stages" data-node-context="Architecture component">
           <rect x="260" y="80" width="170" height="64" rx="6" class="c-mask"/>
           <rect x="260" y="80" width="170" height="64" rx="6" class="c-backend" stroke-width="1.5"/>
@@ -122,6 +123,15 @@
           <text data-node-label="" data-detail-anchor="" x="585" y="510" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Records and audit</text>
         <text data-detail="context" x="585" y="526" class="t-muted" font-size="9" text-anchor="middle">Firestore, report PDFs</text>
         </g>
+        <g id="node-drive" data-node-id="drive" data-node-label="Drive folders" tabindex="0" role="button" aria-label="Focus Drive folders, pictures, read only, Architecture component" aria-pressed="false" data-node-kind="cloud" data-node-sublabel="pictures, read only" data-node-context="Architecture component">
+          <rect x="740" y="480" width="170" height="64" rx="6" class="c-mask"/>
+          <rect x="740" y="480" width="170" height="64" rx="6" class="c-cloud" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="cloud" class="semantic-sigil s-cloud" transform="translate(746 486) scale(0.6875)">
+            <path d="M4.3 12.5h7.3a2.4 2.4 0 0 0 .2-4.8 4 4 0 0 0-7.5-1.3A3.1 3.1 0 0 0 4.3 12.5Z"/>
+          </g>
+          <text data-node-label="" data-detail-anchor="" x="825" y="510" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Drive folders</text>
+        <text data-detail="context" x="825" y="526" class="t-muted" font-size="9" text-anchor="middle">pictures, read only</text>
+        </g>
         <g data-detail="context" data-edge-from="mirror" data-edge-to="links" data-edge-label="charts, bookings" data-edge-key="0" data-edge-id="mirror-links">
           <rect x="191.6" y="348" width="86.8" height="14" rx="3" class="c-mask"/>
           <text x="235" y="358" class="t-backend" font-size="8" text-anchor="middle">charts, bookings</text>
@@ -157,5 +167,9 @@
         <g data-detail="context" data-edge-from="auth" data-edge-to="board" data-edge-label="sign in" data-edge-key="8" data-edge-id="auth-board">
           <rect x="803.2" y="202" width="43.6" height="14" rx="3" class="c-mask"/>
           <text x="825" y="212" class="t-security" font-size="8" text-anchor="middle">sign in</text>
+        </g>
+        <g data-detail="context" data-edge-from="drive" data-edge-to="board" data-edge-label="folders" data-edge-key="9" data-edge-id="drive-board">
+          <rect x="803.2" y="402" width="43.6" height="14" rx="3" class="c-mask"/>
+          <text x="825" y="412" class="t-messagebus" font-size="8" text-anchor="middle">folders</text>
         </g>
         </svg>

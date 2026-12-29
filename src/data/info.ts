@@ -9,7 +9,7 @@ export const info = {
 
   about: {
     description:
-      "I'm an AI engineer who likes building things right next to the people who'll actually use them. After my MS at NYU, I joined a dental implant company as its only engineer, and the systems I ship there are used every day by doctors, coordinators, finance and the lab. Since November 2026 I've been co-CTO at QLaws, a legal AI company, leading security and AI and ML engineering. I also make movies, which is where I learned to work with people who don't write code.",
+      "I'm an AI engineer who likes building things right next to the people who'll actually use them. After my MS at NYU, I joined a dental implant company as its first engineer, now leading a small team, and the systems I ship there are used every day by doctors, coordinators, finance and the lab. Since November 2026 I've been co-CTO at QLaws, a legal AI company, leading security and AI and ML engineering. I also make movies, which is where I learned to work with people who don't write code.",
     // Everything on one axis for the About timeline. start/end are "YYYY-MM";
     // "present" pins to today. short is the label inside the bar.
     timeline: [
@@ -104,7 +104,7 @@ export const info = {
         rgb: "245,165,36",
         kind: "work",
         blurb:
-          "The AI engineer for a dental implant practice with three offices and its own lab: 45 live services on Google Cloud, from Gemini consult grading and call coaching to a Denticon mirror, a capacity planner, a quoting tool that freezes every quoted price, and a reconciliation engine.",
+          "The AI engineer for a dental implant practice with three offices and its own lab: 50 live services on Google Cloud, from Gemini consult grading and call coaching to a Denticon mirror, a capacity planner, a quoting tool that freezes every quoted price, and a reconciliation engine.",
         projects: [
           { label: "Patient Dashboard", href: "/posts/patient-dashboard" },
           { label: "Capacity Planner", href: "/posts/capacity-planner" },
@@ -130,6 +130,10 @@ export const info = {
         kind: "work",
         blurb:
           "Co-CTO at a legal AI company. I lead security and the AI and ML engineering: templates from any firm document, deal terms extracted with a checked quote behind every value, drafting with an evaluator loop, and each firm's data scoped to that firm.",
+        projects: [
+          { label: "Drafting agent", href: "/posts/qlaws-drafting-agent" },
+          { label: "Platform", href: "/posts/qlaws-platform" },
+        ],
       },
     ],
     education: [
@@ -217,6 +221,7 @@ export const info = {
         highlights: [
           "Security for a platform that drafts contracts from law firms' client files. Firm scoping on every query, a deletion owner for every table that holds client text, ids only in app logs, sealed connector tokens with key rotation, and a locked Vertex AI setup with prompt caching and request logging off and processing kept in the US. I wrote the engineering rules and the SOC 2 control map the team builds against.",
           "AI and ML on Gemini. Any firm document becomes a template of parameters, clause alternatives and fixed text. Deal terms come out of term sheets, email and partner instructions with a quote behind every value, checked against its source lines. Models write placeholders and code fills the values, outside text is wrapped against prompt injection, drafts go through an evaluator and reviser loop, and a scored acceptance replay runs whole deals end to end.",
+          "[Drafting agent](/posts/qlaws-drafting-agent) and [platform](/posts/qlaws-platform). A LangGraph drafting agent and the bridge agent that feeds it, a test library of invented deals scored the team's way, term history and reuse across a matter, a delete proven across search, memory and files, and a release gate that ships only a version the firm's lawyer approved. On staging.",
         ],
       },
       {
@@ -226,19 +231,19 @@ export const info = {
         logo: "/logos/hybridge.webp",
         logoClass: "h-12",
         summary:
-          "The only engineer at a three office dental implant practice and its lab, running 45 services on Google Cloud.",
+          "The first engineer at a three office dental implant practice and its lab, now leading a small team, running 50 services on Google Cloud.",
         tags: ["Gemini grading", "Denticon mirror", "Capacity planning", "Reconciliation"],
         highlights: [
-          "[Consultation QA Pipeline](/posts/clinical-rag). A Zoom webhook starts a Gemini grader that scores every consult against the CEO's seven criterion rubric, with a transcript quote and timestamp behind each score. 471 consults scored live from May 19 to Oct 28 across three offices; median 2.7 minutes from transcript to sent report in October. It also drafts the doctor's chart note, guarded so a truncated note never ships.",
+          "[Consultation QA Pipeline](/posts/clinical-rag). A Zoom webhook starts a Gemini grader that scores every consult against the CEO's seven criterion rubric, with a transcript quote and timestamp behind each score. 609 consults scored live from May 19 to Dec 29 across three offices; median 2.7 minutes from transcript to sent report in October. It also drafts the doctor's chart note, guarded so a truncated note never ships.",
           "[Pipeline observability hardening](/posts/pipeline-ghosting). Runs went green while emails never sent. I moved the run row to the top, made every failure retry or turn amber, resent 13 runs that had scored but never emailed, and added a Logs tab anyone can read.",
-          "[NPC Coach](/posts/npc-coach). Rebuilt an n8n call grader into a coaching platform for the front desk: it finds new patient calls among thousands of recordings, grades each on six criteria with a transcript quote behind every score, and tracks each coordinator against their own 30 day average. 690 real calls graded by October 29; in October the median grade came 14 minutes after the call ended. Live calls 16 days after the first commit.",
+          "[NPC Coach](/posts/npc-coach). Rebuilt an n8n call grader into a coaching platform for the front desk: it finds new patient calls among thousands of recordings, grades each on six criteria with a transcript quote behind every score, and tracks each coordinator against their own 30 day average. 970 real calls graded by December 28; in October the median grade came 14 minutes after the call ended. Live calls 16 days after the first commit.",
           "[CBCT Scan Validator](/posts/cbct-scan-validator). In house dental CT quality gate, built in 37 days against a six figure vendor quote. Frozen DentalSegmentator encoder on OpenVINO CPU, a cost tuned threshold, SFTP both ways with the lab system. Honest 0.63 AUROC on a strict holdout; our testing team has uploaded 123 studies to its review app.",
           "[Treatment Estimator](/posts/treatment-estimator). Next.js and Postgres quoting tool for three offices. Every saved line keeps its price, tier, label and price book version, so a later price change never reaches a saved quote. v1.0.0 shipped 14.5 hours after the first commit.",
           "[Cowork Dashboard](/posts/cowork-dashboard). Monday.com boards turned into the leadership dashboard, moved from Apps Script to Cloud Run in September with one definition per metric. Fixing the patient to lead join linked almost every patient to a lead, and cash flow now reads Monday every morning.",
           "[Accounting Automation Suite](/posts/accounting-automation). Our controller's nine Python scripts moved from a laptop terminal to one page behind IAP in one evening. Every question is asked before the run, and every script edit is tested before it is committed.",
           "[Reconciliation](/posts/reconciliation). A deterministic engine that cross checks the schedule, production ledger, and clinical notes across Eaglesoft and Denticon to confirm every patient seen got documented and billed correctly, surfacing only the exceptions. About 70 hours a week of manual cross checking by the insurance team became an exception review; live on Cloud Run.",
           "[Centralized Diagnostic Filter](/posts/cdf-diagnostic-filter). Intake and experience surveys with Gemini writing the doctor's page and a panorex read under the founder's own ruleset. Every Gemini call falls back through newer models, and clinic emails wait for both reports.",
-          "[Platform map](/posts/platform). 45 live services in 14 Google Cloud projects for three offices and a lab. One service holds the Denticon credentials, every other app reads the mirror through a registry, and six apps file feature requests through one relay.",
+          "[Platform map](/posts/platform). 50 live services in 15 Google Cloud projects for three offices and a lab, $406 to run in November. One service holds the Denticon credentials, every other app reads the mirror through a registry, and seven apps file feature requests through one relay.",
         ],
       },
       {
@@ -581,7 +586,7 @@ export const info = {
         summary_short:
           "Flags bad dental CT scans before they reach the implant design queue. Built in house in 37 days on Cloud Run CPU, and checked by the testing team on real scans.",
         stats: [
-          { value: "$62", label: "Google Cloud from October 1 to 28, measured" },
+          { value: "$17", label: "The whole Google Cloud project in November 2026" },
           { value: "2.2 s", label: "Encoder pass on a laptop CPU with OpenVINO" },
           { value: "0.6309", label: "Honest AUROC (leaky 0.80 caught)" },
           { value: "26 of 30", label: "Bad studies the review app's model flagged in testing" },
@@ -615,17 +620,17 @@ export const info = {
       tier: "industry",
       date: "Mar 2026 to present",
       description:
-        "I mapped the 45 live services I built for a three office practice and its lab, across 14 Google Cloud projects, and the patterns that keep them running.",
+        "I mapped the 50 live services I built for a three office practice and its lab, across 15 Google Cloud projects, and the patterns that keep them running.",
       link: "",
       post: "/posts/platform",
       details: {
         summary_short:
-          "45 live services on 14 Google Cloud projects, with one service holding the Denticon credentials for every other app.",
+          "50 live services on 15 Google Cloud projects, with one service holding the Denticon credentials for every other app.",
         stats: [
-          { value: "45 services", label: "Live on Google Cloud across 14 projects, checked Oct 29, 2026" },
+          { value: "50 services", label: "Live on Google Cloud across 15 projects, checked Dec 29, 2026" },
           { value: "1 key holder", label: "For Denticon: every other app reads the mirror through the CDF registry" },
           { value: "1 min", label: "The tightest loops: the planner reads the book and the forms worker sweeps" },
-          { value: "$132", label: "Google Cloud from Oct 1 to 28 for the six projects the billing export measured" },
+          { value: "$406", label: "Google Cloud for every Hybridge project in November 2026, from the billing export" },
         ],
         star: {
           problem:
@@ -633,17 +638,17 @@ export const info = {
           solution:
             "Solve each problem where the data already lives. Three shared services carry the most weight: the Denticon sync keeps a copy of Denticon, the CDF registry serves it to other apps, and the PDF renderer turns surveys into reports.",
           process:
-            "One service holds the Denticon credentials, and every other app reads the mirror. Six apps file feature requests through one relay into one list, and a request filed on October 28 was live 19 minutes later.",
+            "One service holds the Denticon credentials, and every other app reads the mirror. Seven apps file feature requests through one relay into one list, and a request filed on October 28 was live 19 minutes later.",
           result:
-            "45 live services in 14 Google Cloud projects on October 29, 2026. The six projects the billing export measured cost $132 from October 1 to 28.",
+            "50 live services in 15 Google Cloud projects on December 29, 2026. Every Hybridge project together cost $406 on Google Cloud in November, the first month the billing export measured all of them.",
         },
         summary:
           "The map of every service I run for Hybridge: forms and surveys, the patient hub, coaching and grading, planning and quoting, data and reporting, and the board that lists them all.",
         highlights: [
-          "45 live services in 14 Google Cloud projects, listed read only with gcloud on Oct 29, 2026.",
+          "50 live services in 15 Google Cloud projects, listed read only with gcloud on Dec 29, 2026.",
           "One Denticon key holder; the estimator and the planner read through the CDF registry.",
           "The tightest loops run every minute: the planner's sync and the forms delivery sweep.",
-          "Six apps file feature requests into one list through one relay.",
+          "Seven apps file feature requests into one list through one relay.",
         ],
       },
       tech: ["Cloud Run", "Firestore", "Cloud SQL", "BigQuery", "Cloud Scheduler", "Cloud Tasks", "Vertex AI Gemini", "Cloud IAP"],
@@ -667,7 +672,7 @@ export const info = {
           { value: "14.5 hrs", label: "First commit to v1.0.0" },
           { value: "4 fields", label: "Frozen on every saved line: price, tier, label, price book version" },
           { value: "5", label: "Pricing model kinds" },
-          { value: "$34", label: "Measured cloud cost, October 1 to 28" },
+          { value: "$28", label: "The whole Google Cloud project in November 2026" },
         ],
         star: {
           problem:
@@ -837,7 +842,7 @@ export const info = {
         summary_short:
           "Grades every implant consult from the Zoom transcript against the CEO's seven criterion rubric. A colored report to the doctor, the CEO and the treatment coordinator.",
         stats: [
-          { value: "471", label: "Consults scored live from May 19 to Oct 28" },
+          { value: "609", label: "Consults scored live from May 19 to Dec 29" },
           { value: "2.7 min", label: "Median transcript to report, Oct" },
           { value: "7 + 25", label: "Criteria and sub checks" },
           { value: "392", label: "Older consults regraded on the same rubric" },
@@ -850,12 +855,12 @@ export const info = {
           process:
             "The doctor is found in three layers: Zoom participants against the doctor directory, then transcript speaker labels, then the names Gemini pulls out while scoring. A response that did not finish cleanly is never accepted, and the token budget doubles on a retry. Instead of Workspace domain wide delegation, the pipeline uses an OAuth grant kept in Secret Manager.",
           result:
-            "471 consults scored live from May 19 to Oct 28 across three offices; median 2.7 minutes from transcript to sent report in October. 392 older consults from November 2025 to May 2026 were regraded on the same rubric, so the trends start in November.",
+            "609 consults scored live from May 19 to Dec 29 across three offices; median 2.7 minutes from transcript to sent report in October. 392 older consults from November 2025 to May 2026 were regraded on the same rubric, so the trends start in November.",
         },
         summary:
           "Cloud Run pipeline grading every implant consultation across three offices, with weekly and monthly report cards for each doctor.",
         highlights: [
-          "471 consults scored live from May 19 to Oct 28 across three offices; median 2.7 minutes from transcript to sent report in October.",
+          "609 consults scored live from May 19 to Dec 29 across three offices; median 2.7 minutes from transcript to sent report in October.",
           "Versioned rubric prompt and JSON schema for every Gemini response, with a real timestamp behind every quote.",
           "A truncated response is never accepted; no consult needed a second scoring attempt in October.",
           "A ledger row per consult, joined to Monday.com case outcomes for analytics.",
@@ -882,7 +887,7 @@ export const info = {
         summary_short:
           "Finds the new patient calls among thousands of recordings, grades each against the practice playbook with a transcript quote behind every criterion, and tracks each coordinator's trend. A full rebuild of an n8n prototype.",
         stats: [
-          { value: "690", label: "Real calls graded from June 17 to October 29" },
+          { value: "970", label: "Real calls graded from June 17 to December 28" },
           { value: "14 min", label: "Median from call end to grade, October" },
           { value: "40 / 40 / 20", label: "Weighted score + 3 hard gates" },
           { value: "16 days", label: "First commit to live calls" },
@@ -895,7 +900,7 @@ export const info = {
           process:
             "The model returns integers and gate answers; plain Python does the 40/40/20 math, so the same verdict always gives the same score. Hard gates show as a flag beside the score. A run lease stops overlapping runs from grading or emailing a call twice.",
           result:
-            "690 real calls graded from June 17 to October 29, out of 28,745 recordings the poller read; a median 14 minutes from the end of a call to its grade in October. Live calls were graded 16 days after the first commit. Live on Cloud Run behind Google sign in.",
+            "970 real calls graded from June 17 to December 28, out of more than 41,000 recordings the poller read; a median 14 minutes from the end of a call to its grade in October. Live calls were graded 16 days after the first commit. Live on Cloud Run behind Google sign in.",
         },
         summary:
           "A New Patient Coordinator coaching platform. It finds the new patient calls among thousands, grades each against the founder's playbook, and gives coordinators and managers per call reports plus team trends. Correctness over conversion.",
@@ -1416,7 +1421,7 @@ export const info = {
           process:
             "The name matcher forgives case, spacing, a middle initial, swapped first and last names, and a single mistyped letter. Anything more is a different person.",
           result:
-            "Demo deployed on 30 September 2026 on sample data. The lab turned the approach down that day, and the Doctor Portal took its place, live on sample data since 28 October 2026.",
+            "Demo deployed on 30 September 2026 on sample data. The lab turned the approach down that day, and the Doctor Portal took its place.",
         },
         summary:
           "A duplicate case finder for the dental lab: prescription cases matched to earlier scan cases, behind IAP, with the data source behind an interface so moving from sample data to the vendor API swaps one implementation.",
@@ -1433,42 +1438,99 @@ export const info = {
     {
       title: "Doctor Portal",
       tier: "industry",
+      status: "In testing",
       date: "Sep 2026 to present",
       description:
-        "I built the lab's doctor portal, where the Rx joins the case the scanner already made, so a doctor never sees a duplicate case. Live on sample data.",
+        "I built the lab's doctor portal with the lab lead, where the Rx joins the case the scanner already made. It is connected to the lab system's test environment.",
       link: "",
       post: "/posts/doctor-portal",
       details: {
         summary_short:
-          "A doctor portal built from the lab lead's own mockup: Submit Rx, Cases, Accounting, Resources and Account. The Rx joins the scan's case. Live on sample data since Oct 28, 2026.",
+          "A doctor portal built from the lab lead's own mockup, release by release with the lab: Submit Rx, Cases, messages, files, Accounting and Resources. Connected to the lab system's test environment since Dec 23, 2026.",
         stats: [
           { value: "3.7 hours", label: "From the sync that made it top priority to a working live link, Oct 28" },
-          { value: "9 min", label: "From the revision that failed its first visit to the one that fixed it" },
-          { value: "4 things", label: "Still pretend, listed on every release note" },
-          { value: "4 weeks", label: "The portal sat behind other work before the lab lead made it top priority" },
+          { value: "101 min", label: "From the lab lead asking for an agreement box before Send to it being live, Nov 25" },
+          { value: "6 days", label: "From the lab system's test environment opening to the live portal talking to it" },
         ],
         star: {
           problem:
             "Outside doctors send our lab work. A doctor scans the patient and the scanner opens a case in MagicTouch, the lab's case system. The doctor then writes the Rx in MagicTouch's own portal, which cannot edit a case that already exists, so the Rx opens a second case. In the lab lead's words, the doctors \"see us cancel one and then they get freaked out.\"",
           solution:
-            "A doctor portal built from the lab lead's own July mockup. The doctor sends the scan from the scanner, then adds the Rx to that same case here. A switch in the bar flips between the doctor's view and the lab's, which stands in for MagicTouch until a real link exists.",
+            "A doctor portal built from the lab lead's own July mockup. The doctor sends the scan from the scanner, then adds the Rx to that same case here. Messages, large design files, alerts and its own sign in for outside doctors came release by release.",
           process:
-            "It went from the sync that made it top priority to a working live link in 3.7 hours. Every release note ends with what is still pretend: sample data, files by name, payments and emails off, no doctor sign in.",
+            "A working live link 3.7 hours after the sync that made it top priority, then a new release for most of the lab lead's asks, many the same day.",
           result:
-            "A live link on sample data since 28 October 2026, for the lab lead to review. Only Hybridge Google accounts can sign in. Real data waits on a vendor license and the lab server's details, and file uploads to Cloud Storage are next.",
+            "Connected to the lab system's test environment since December 23, 2026, where it opens cases through MagicTouch's API. The lab team tests it on sample practices; outside doctors join once the lab invites them.",
         },
         summary:
-          "The lab's own doctor portal on Cloud Run behind IAP, on sample data in Firestore, with real lab data planned through a connector and the vendor API.",
+          "The lab's own doctor portal on Cloud Run with Firestore and Cloud Storage, its own sign in, and MagicTouch's API behind an outbox.",
         highlights: [
           "Built from the lab lead's own July mockup.",
           "Top priority to a working live link in 3.7 hours.",
-          "Every release note lists what is still pretend.",
-          "A doctor and lab switch stands in for MagicTouch until a real link exists.",
+          "An Rx is saved first, then an outbox sends it to the lab system.",
+          "Its own sign in for doctors outside Hybridge.",
         ],
       },
-      tech: ["Next.js", "TypeScript", "Firestore", "Cloud Run", "Cloud IAP"],
+      tech: ["Next.js", "TypeScript", "Firestore", "Cloud Storage", "Cloud Run"],
       img_alt: "Doctor Portal, Hybridge Implants LLC",
       img_path: "/doctor-portal.png",
+    },
+    {
+      title: "Smile Design",
+      tier: "industry",
+      status: "In testing",
+      date: "Nov 2026 to present",
+      description:
+        "Hybridge's own smile design app, replacing a vendor's iPhone only one: a React Native phone app, a lab web app, an API and a photo engine on our Google Cloud. Built with the engineer I manage.",
+      link: "",
+      post: "/posts/smile-design",
+      details: {
+        summary_short:
+          "An engineer I manage and I rebuilt our smile design app on our own Google Cloud. I set the direction and built sign in, the makeover and the lab's fixes. The web app is live and Android is in Play testing.",
+        stats: [
+          { value: "4.1 hours", label: "From the sign in plan at 11:27 PM to the first deploy at 3:33 AM" },
+          { value: "1 day", label: "From the lab's three asks to 0.8.3 live the next morning" },
+          { value: "$7.88", label: "Google Cloud in November, billed from Nov 11" },
+        ],
+        summary:
+          "One API holds every rule; a React Native app, a Next.js lab app and a Python photo engine sit on top, on Cloud Run with Cloud SQL and Identity Platform.",
+        highlights: [
+          "Solid backend, plug and play frontends: every rule lives in one API.",
+          "Self serve sign in with trials, invites and promo codes on Identity Platform.",
+          "The API names the oldest app version that may open, so a moved design never draws wrong.",
+        ],
+      },
+      tech: ["React Native", "Next.js", "Fastify", "Python", "Cloud SQL", "Cloud Run"],
+      img_alt: "Smile Design, Hybridge Implants LLC",
+      img_path: "/smile-design.png",
+    },
+    {
+      title: "Lab Payment Reminders",
+      tier: "industry",
+      status: "Sending off",
+      date: "Dec 2026 to present",
+      description:
+        "Reminder emails to outside doctors with unpaid lab invoices on day 45, 60 and 75, the controller copied and opens shown as ticks. Built and deployed the day the sample files came in.",
+      link: "",
+      post: "/posts/lab-reminders",
+      details: {
+        summary_short:
+          "A daily run reads the lab system's exports and plans three reminders per doctor; a dashboard shows each as ticks. Live on Cloud Run, sending switched off until a sender is chosen.",
+        stats: [
+          { value: "5.5 hours", label: "From the first commit to the first deploy on Cloud Run, Dec 17" },
+          { value: "Day 45, 60, 75", label: "The three reminders, each copied to the controller" },
+        ],
+        summary:
+          "Three Cloud Run services from one image, Firestore and a 6:30 AM scheduler run, with Draft in Gmail for the controller.",
+        highlights: [
+          "Every reminder claims its id before it sends, so none goes twice.",
+          "A half empty report never closes a wave of doctors as paid.",
+          "Files are taken only from mail that passes DMARC or DKIM for the lab system's domain.",
+        ],
+      },
+      tech: ["Next.js", "Firestore", "Cloud Scheduler", "Cloud Run", "Gmail API"],
+      img_alt: "Lab Payment Reminders, Hybridge Implants LLC",
+      img_path: "/lab-reminders.png",
     },
     {
       title: "Hybridge Forms",
@@ -1486,7 +1548,7 @@ export const info = {
           { value: "15 seconds", label: "About how long the browser retries with the same id before it keeps the answers on the device" },
           { value: "0", label: "Answers, names, emails or phones in any log line" },
           { value: "67 leads", label: "Already on the Monday board got their missing tracking fields on Oct 26, the day the gap was seen" },
-          { value: "$9", label: "Measured Google Cloud cost in October, a partial month" },
+          { value: "$8.39", label: "The whole Google Cloud project in November 2026" },
         ],
         star: {
           problem:
@@ -1517,34 +1579,34 @@ export const info = {
       tier: "industry",
       date: "Oct 2026 to present",
       description:
-        "I built one board where staff open every Hybridge app, leaders see what is being built, and six apps send feature requests into one list.",
+        "I built one board where staff open every Hybridge app, leaders see what is being built, and seven apps send feature requests into one list.",
       link: "",
       post: "/posts/launchpad",
       details: {
         summary_short:
-          "Every Hybridge app on one board behind IAP, Work and History for four leaders, one editor, and one feature request list that six apps share.",
+          "Every Hybridge app on one board behind IAP, Work and History for four leaders, one editor, and one feature request list that seven apps share.",
         stats: [
           { value: "78 min", label: "From the first commit to a working live board, Oct 22" },
-          { value: "38 projects", label: "On one board on Oct 29, 2026, 22 of them live" },
+          { value: "91 of 108", label: "Staff requests done since Oct 26, a median 0.9 days from filed to done" },
           { value: "19 min", label: "From the VP of finance's request in the Cowork tab to the live fix, Oct 28" },
-          { value: "$0.32", label: "The whole Google Cloud project, October 1 to 28, measured" },
+          { value: "$0.68", label: "The whole Google Cloud project in November 2026" },
         ],
         star: {
           problem:
             "By late October the list of Hybridge projects had reached 38. Staff needed one place to open any of them, four leaders wanted to see what is being built, and change requests arrived in chats and in passing, with no screenshot, no id and no record of what happened to them.",
           solution:
-            "One page behind Google sign in. The Apps tab shows every project as a card in panes by status, the four leaders also get Work and History, and a Feature requests tab takes a pasted screenshot and a line. The same request screen lives inside six other apps, which all send to one relay.",
+            "One page behind Google sign in. The Apps tab shows every project as a card in panes by status, the four leaders also get Work and History, and a Feature requests tab takes a pasted screenshot and a line. The same request screen lives inside seven other apps, which all send to one relay.",
           process:
             "One editor changes the cards, and each save writes the project and a history entry with who, when and every field's old and new value. The relay is Launchpad's own image deployed a second time, so the board and the relay always run the same code.",
           result:
-            "38 projects and 21 logged edits by October 29. The request counter reached FR-0006: four requests about three apps, two of them shipped.",
+            "From October 26 to December 29, staff filed 108 requests about 11 apps and 91 were done, 55 of them within a day of filing. The median from filed to done is 0.9 days.",
         },
         summary:
           "The board where staff open every Hybridge app and leaders follow the work, with one feature request list for every app.",
         highlights: [
           "Live 78 minutes after the first commit.",
           "One editor; every save logs who, when and each field's old and new value.",
-          "Six apps file feature requests through one relay into one list.",
+          "Seven apps file feature requests through one relay into one list.",
           "One image deployed twice, so the board and the relay always run the same code.",
         ],
       },
@@ -1557,27 +1619,27 @@ export const info = {
       tier: "industry",
       date: "Oct 2026 to present",
       description:
-        "I built one request screen that six apps share, and a relay that trusts each app only to say who is asking.",
+        "I built one request screen that seven apps share, and a relay that trusts each app only to say who is asking.",
       link: "",
       post: "/posts/feature-requests",
       details: {
         summary_short:
-          "Six apps file feature requests through one relay into Launchpad's list. Each app checks its own people, and the relay checks only the app.",
+          "Seven apps file feature requests through one relay into Launchpad's list. Each app checks its own people, and the relay checks only the app.",
         stats: [
-          { value: "6 apps", label: "Call one relay, each with its own Google ID token" },
+          { value: "7 apps", label: "Call one relay, each with its own Google ID token" },
           { value: "8 min", label: "From the relay going live on Oct 23 to the first request" },
           { value: "19 min", label: "From a request filed in the Cowork Dashboard to the live fix, Oct 28" },
           { value: "0 admins", label: "Through an app: only Launchpad sets a status" },
         ],
         star: {
           problem:
-            "Change requests for our apps arrived in chats and in passing. Launchpad sits behind IAP, and six apps on their own Google Cloud projects needed to file requests from their servers.",
+            "Change requests for our apps arrived in chats and in passing. Launchpad sits behind IAP, and seven apps on their own Google Cloud projects needed to file requests from their servers.",
           solution:
             "A relay: Launchpad's own image deployed a second time as its own Cloud Run service, with relay mode on and no IAP. Each app serves the same request screen and forwards every call from its own server with a Google ID token for its own account and the person its own sign in already checked.",
           process:
-            "In relay mode the service answers only the request API and a health check, and Cloud Run lets in only the six app service accounts. Each app may file only about itself, and only Launchpad sets a status.",
+            "In relay mode the service answers only the request API and a health check, and Cloud Run lets in only the seven app service accounts. Each app may file only about itself, and only Launchpad sets a status.",
           result:
-            "Six apps file through it: the treatment estimator, the capacity planner, the CDF Patient Dashboard, Hybridge Forms, the Cowork Dashboard and the Doctor Portal. Requests land in Launchpad's Firestore and ping one Google Chat space.",
+            "Seven apps file through it: the treatment estimator, the capacity planner, the CDF Patient Dashboard, Hybridge Forms, the Cowork Dashboard, the reconciliation app and the Doctor Portal. From October 26 to December 29 staff filed 108 requests and 91 were done, a median 0.9 days from filed to done. Requests land in Launchpad's Firestore and ping one Google Chat space.",
         },
         summary:
           "One request screen and one relay for every Hybridge app, landing in Launchpad.",
@@ -1590,6 +1652,32 @@ export const info = {
       tech: ["Next.js 15", "TypeScript", "Firestore", "Cloud Run", "Google Chat"],
       img_alt: "Feature Requests Relay, Hybridge Implants LLC",
       img_path: "/feature-requests.png",
+    },
+    {
+      title: "Team Skills",
+      tier: "industry",
+      date: "Nov 2026 to present",
+      description:
+        "I wrote Hybridge's design, deploy and app rules as Claude skills in one repo that reaches every Claude at Hybridge on each merge.",
+      link: "",
+      post: "/posts/team-skills",
+      details: {
+        summary_short:
+          "One private repo holds every shared Hybridge skill as a Claude plugin, synced to the Hybridge Claude workspace and installed by default.",
+        stats: [
+          { value: "5 seconds", label: "From a merge on main to the new plugin on the workspace, Nov 17" },
+          { value: "9 to 36", label: "Smile Design checkpoints Done, Nov 17 to Dec 23" },
+        ],
+        summary: "Hybridge's standards, written as skills every Claude at Hybridge loads.",
+        highlights: [
+          "Staff get every skill in the desktop app and on the web with no GitHub account.",
+          "The engineer I manage builds Smile Design with the design, deploy and app builder skills loaded.",
+          "No workflows, so a skill change spends no Actions minutes.",
+        ],
+      },
+      tech: ["Claude Code plugins", "GitHub", "Python"],
+      img_alt: "Team Skills, Hybridge Implants LLC",
+      img_path: "/team-skills.png",
     },
     {
       title: "Hybridge Websites",
@@ -1631,6 +1719,62 @@ export const info = {
       img_path: "/hybridge-websites.png",
     },
     {
+      title: "QLaws Drafting Agent",
+      tier: "qlaws",
+      status: "On staging",
+      date: "Dec 2026 to present",
+      description:
+        "As co-CTO at QLaws I designed and built the drafting agent: a LangGraph graph that drafts a legal form from the deal's terms, with code filling every value, and a bridge agent that decides what reaches it.",
+      link: "",
+      post: "/posts/qlaws-drafting-agent",
+      details: {
+        summary_short:
+          "A LangGraph drafting agent where models write only the open sections and code fills every value, a bridge agent that picks the facts and rules the drafter gets, and a test library of invented deals.",
+        stats: [
+          { value: "25 hours", label: "From the bridge agent's design to release 1.3.0" },
+          { value: "15 of 15", label: "Blanks right on the team's seed round SAFE case" },
+        ],
+        summary:
+          "Intake, plan, fill, write, assemble, validate, revise, ask, finalize, with every model call through one egress gate, on Cloud Run and Postgres.",
+        highlights: [
+          "A withdrawn offer can never appear in a draft.",
+          "Each node writes a snapshot, so a lawyer's answer reruns the graph on a server that scales to zero.",
+          "A test library of invented deals, scored the team's way.",
+        ],
+      },
+      tech: ["LangGraph", "Python", "Gemini on Vertex AI", "Cloud Run"],
+      img_alt: "QLaws Drafting Agent",
+      img_path: "/qlaws-drafting-agent.png",
+    },
+    {
+      title: "QLaws Platform",
+      tier: "qlaws",
+      status: "On staging",
+      date: "Nov 2026 to present",
+      description:
+        "The platform under QLaws's agents: walls between firms on one database, deletes that reach search, memory and files, one history per deal term, and releases that wait for legal review.",
+      link: "",
+      post: "/posts/qlaws-platform",
+      details: {
+        summary_short:
+          "One Cloud Run service and one Postgres database for every firm, with firm scoping on every endpoint, a proven delete, term history and reuse, and an approval gate before production.",
+        stats: [
+          { value: "404", label: "For another firm's id, the same as an id that does not exist" },
+          { value: "0 rebuilds", label: "Between staging and production: the promote ships the approved image" },
+        ],
+        summary:
+          "Security and the platform as co-CTO: the rules every change follows, a control map, and the release flow.",
+        highlights: [
+          "Change a deal term once and every use follows, as a tracked change in other drafts.",
+          "A test proves a delete by searching every table and file for a word only that matter held.",
+          "Production takes only a version the firm's lawyer approved.",
+        ],
+      },
+      tech: ["FastAPI", "Postgres", "Cloud Run"],
+      img_alt: "QLaws Platform",
+      img_path: "/qlaws-platform.png",
+    },
+    {
       title: "JobPilot",
       demo: "/demos/jobpilot",
       tier: "personal",
@@ -1653,6 +1797,33 @@ export const info = {
       tech: ["Python", "Next.js", "Vertex AI Gemini", "LaTeX", "Google Sheets", "Cloud Run", "Cloud IAP", "GitHub Actions"],
       img_alt: "JobPilot open source job hunt autopilot",
       img_path: "/jobpilot-flagship.png",
+    },
+    {
+      title: "Personal Diary",
+      tier: "personal",
+      status: "Private",
+      date: "Aug 2026 to present",
+      description:
+        "My own diary app: work, money, travel, films, health and mood in one place, each tab drawn as a 3D sculpture where every piece is a real entry.",
+      link: "",
+      details: {
+        summary_short:
+          "A private Next.js app on Cloud Run behind IAP, with Firestore and a Google Sheet copy, and seven views drawn in React Three Fiber.",
+        stats: [
+          { value: "7 views", label: "Each one its own 3D data sculpture" },
+          { value: "$0.07", label: "Google Cloud in November 2026" },
+        ],
+        summary:
+          "A year dial of glass needles, a work orrery, a travel planet with trip arcs, a screening room for films and a mood word wall, each element a real count.",
+        highlights: [
+          "Every needle, ring and planet stands for a real entry.",
+          "Gemini on Vertex AI reads the mood log.",
+          "Behind Google IAP in its own Cloud Run project.",
+        ],
+      },
+      tech: ["Next.js", "React Three Fiber", "Firestore", "Cloud Run", "Vertex AI Gemini"],
+      img_alt: "Personal Diary, a private app",
+      img_path: "/personal-diary.png",
     },
   ],
 

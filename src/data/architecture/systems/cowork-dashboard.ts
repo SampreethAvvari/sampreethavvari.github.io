@@ -12,7 +12,7 @@ const arch: Architecture = {
   headline: "Turns Monday boards into a dashboard.",
   tail: "Cash flow refreshes at 6 AM.",
   lede:
-    "Weekly board exports in Drive and a 6 AM read of the three patient boards become one immutable snapshot in Cloud Storage. The browser pins that snapshot and computes every tab from one metric registry, where a card counts its own drilldown rows.",
+    "Weekly board exports in Drive, a 6 AM read of the three patient boards and each office's booking figures from the patient dashboard become one immutable snapshot in Cloud Storage. The browser pins that snapshot and computes every tab from one metric registry, where a card counts its own drilldown rows.",
   titleBlock: [
     ["System", "Cowork Dashboard"],
     ["Revision", "unversioned"],
@@ -28,13 +28,14 @@ const arch: Architecture = {
   readouts: [
     { value: "17", unit: "ms", label: "for the multi year Weekly tab, down from about 5.2 seconds" },
     { value: "45 of 45", label: "stored snapshot checks the cash flow pace rebuild matched exactly before it shipped" },
-    // Code comment from the Apps Script build: 98.9 percent linkage, 23 left over, mostly retreatments.
-    { value: "23", label: "patients left with no lead after fixing the join, mostly retreatment cases" },
+    // README "How far out we are booking": the chief sales officer's ask 2026-12-11; PR #19 merged
+    // 2026-12-14 11:00 ET; the new web revision was created at 11:05 AM ET (gcloud run revisions list).
+    { value: "3", unit: "days", label: "from the chief sales officer asking how far out each office books to the cards live, Dec 14" },
     { value: "19", unit: "min", label: "from the finance lead's request in the Feature requests tab to it live, Oct 28" },
   ],
   svg,
   views: [
-    { id: "morning-read", label: "The 6 AM read", focus: ["scheduler", "ingest", "monday", "snapshots", "web"], note: "The first five minute check after 6 AM, or Refresh now, reads the three patient boards and swaps them into the current snapshot." },
+    { id: "morning-read", label: "The 6 AM read", focus: ["scheduler", "ingest", "monday", "cdf", "snapshots", "web"], note: "After 6 AM, or on Refresh now, the ingest reads the three patient boards and the booking figures into the current snapshot." },
     { id: "weekly", label: "The weekly exports", focus: ["monday", "drive", "ingest", "snapshots"], note: "Four board exports land in Drive. Nothing rebuilds until all four have changed." },
     { id: "one-number", label: "One number, one definition", focus: ["snapshots", "web", "ui", "core"], note: "The browser pins one snapshot and computes every tab with the core package. A card counts its own drilldown rows." },
     { id: "requests", label: "Ask for a change", focus: ["iap", "ui", "web", "relay"], note: "The Feature requests tab goes through cowork-web to Launchpad with the person IAP verified." },
@@ -63,7 +64,7 @@ const arch: Architecture = {
     ingest: {
       kind: "My service",
       owner: "mine",
-      what: "cowork-ingest on Cloud Run, private, at most three instances. It rebuilds when all four exports have changed, joins patients to leads, and writes a snapshot named by a hash of its inputs. The daily read swaps fresh patient boards into the current snapshot and leaves the weekly data alone.",
+      what: "cowork-ingest on Cloud Run, private, at most three instances. It rebuilds when all four exports have changed, joins patients to leads, and writes a snapshot named by a hash of its inputs. The daily read swaps fresh patient boards and booking figures into the current snapshot and leaves the weekly data alone.",
       fails: "A file that fails to parse stops the build before the pointer moves. The dashboard keeps serving the last good snapshot.",
       source: "packages/ingest/src/ingest.ts:147",
     },
@@ -90,7 +91,7 @@ const arch: Architecture = {
     ui: {
       kind: "My app",
       owner: "mine",
-      what: "Nine tabs, from Dashboard and Weekly to Cash flow and Feature requests. The browser downloads one snapshot, pins it for the session and computes every tab locally. A poll each minute finds newer data and shows a banner, and the numbers change on a click.",
+      what: "Nine tabs, from Dashboard and Weekly to Cash flow and Feature requests. Each office's card compares with its weekly goal, a Total row adds the offices up, and every comparison shares one colour scale. The browser pins one snapshot and computes every tab locally; a newer one shows a banner, and the numbers change on a click.",
       source: "packages/web/src/runtime.ts:8",
     },
     relay: {
@@ -104,6 +105,13 @@ const arch: Architecture = {
       owner: "mine",
       what: "packages/core: parsing, the patient to lead join, the metric registry and every aggregation. The same compiled code runs in the ingest and in the browser. Each metric is defined once.",
       source: "packages/core/src/metrics.ts:333",
+    },
+    cdf: {
+      kind: "My service",
+      owner: "mine",
+      what: "The patient dashboard's registry works out, every night at 4 AM from Denticon, the median days from booking to visit for intakes, consults and surgeries at each office, over the last four weeks of bookings. The ingest reads it with its own bearer secret. Counts and day numbers only.",
+      fails: "A failed read keeps the figures the snapshot already had, and the card's note gives the time they were worked out.",
+      source: "packages/ingest/src/ingest.ts:252",
     },
   },
   breaks: [
@@ -121,10 +129,20 @@ const arch: Architecture = {
     { title: "Figures from production", body: "A golden test asserts numbers read off the running old dashboard. It caught a one day shift on 948 dates that the parity test missed.", source: "packages/core/test/golden.test.ts:103" },
     { title: "Only the signed header", body: "The person comes from the header IAP signs, checked against Google's keys and this service's audience. The unsigned email header is never read.", source: "packages/web/src/iap.ts:71" },
   ],
-  // hybridge-cowork's billing export (account 0122AD) was enabled on Oct 28 2026
-  // and has 0 rows (project-docs/fde-refresh/costs/by-project.csv). Not measured.
-  cost: null,
-  // gcloud scheduler jobs list --project hybridge-cowork --location us-central1:
+  // GCP billing export, November 2026, net of credits
+  // (project-docs/fde-refresh/costs/2026-11-by-project.csv and 2026-11-by-service.csv).
+  cost: {
+    total: "$0.62",
+    period: "in November",
+    method: "Measured from the Google Cloud billing export for November, net of credits. The project holds only this dashboard's two services.",
+    parts: [
+      { label: "Cloud Run", usd: 0.25 },
+      { label: "Artifact Registry", usd: 0.17 },
+      { label: "Cloud Build", usd: 0.1 },
+      { label: "Secret Manager and Scheduler", usd: 0.1 },
+    ],
+  },
+  // gcloud scheduler jobs list for this project:
   // cowork-ingest-check, */5 * * * *, America/New_York. The first check at or
   // after LIVE_REFRESH_HOUR = 6 reads Monday (packages/core/src/config.ts:81,
   // packages/ingest/src/live.ts:28).
@@ -132,8 +150,8 @@ const arch: Architecture = {
     mode: "daily",
     label: "Next board read",
     at: "06:00",
-    path: ["scheduler", "ingest", "monday", "ingest", "snapshots", "web", "ui"],
-    source: "Cloud Scheduler job cowork-ingest-check, every 5 minutes; the first check at or after 6 AM reads Monday",
+    path: ["scheduler", "ingest", "monday", "ingest", "cdf", "ingest", "snapshots", "web", "ui"],
+    source: "Cloud Scheduler job cowork-ingest-check, every 5 minutes; the first check at or after 6 AM reads Monday and the booking figures",
   },
 };
 

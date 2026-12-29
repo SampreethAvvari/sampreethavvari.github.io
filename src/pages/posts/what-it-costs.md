@@ -1,101 +1,114 @@
 ---
-title: "What 45 services cost to run for a three office dental practice"
+title: "What a three office dental practice's cloud cost in November: $406"
 date: "2026-10-29"
 layout: ../../layouts/PostLayout.astro
-description: "Six measured Google Cloud projects for a dental practice cost $131.71 from October 1 to 28. Two always on databases are two of the three biggest lines. Here is the table and what drives it."
+description: "November 2026 is the first month the billing export measured every Hybridge project: $405.63 on Google Cloud for a dental practice and its lab. AI models are the biggest line. Here is the table."
 img_path: "/what-it-costs.png"
 img_alt: "Glass coin stacks of different heights, each topped by a small server block, joined by one line of light like a cost chart"
 tag: "Architecture"
 tone: "amber"
 stats:
-  - value: "$131.71"
-    label: "on Google Cloud from Oct 1 to 28 for the six Hybridge projects the billing export measured, net of credits"
+  - value: "$405.63"
+    label: "on Google Cloud in November 2026 for every Hybridge project that bills, net of credits"
     tone: "emerald"
-  - value: "$23.45"
-    label: "for one small always on Postgres instance, the biggest line in both the estimator's and the planner's bill"
+  - value: "$143.19"
+    label: "for Vertex AI across every project, Gemini and Google's other models, the biggest line of the month"
     tone: "blue"
-  - value: "$1.29"
-    label: "for all of the capacity planner's Cloud Run time from Oct 1 to 28, which serves the app and runs the minute sync"
+  - value: "$0.94"
+    label: "for all of the capacity planner's Cloud Run time in November, which serves the app and runs the minute sync"
     tone: "amber"
 facts:
   - label: "Measured total"
-    value: "$131.71 for six Hybridge projects, October 1 to 28, 2026, net of credits"
+    value: "$405.63 for every Hybridge project that bills, November 1 to 30, 2026, net of credits"
   - label: "Biggest line"
-    value: "A small always on Cloud SQL Postgres instance, $23.45 each, the biggest line in the estimator's and the planner's bills"
+    value: "Vertex AI, $143.19 across every project, for Gemini and Google's other models"
+  - label: "Biggest project"
+    value: "$128.90 for the project the CDF dashboard, Denticon sync, PDF renderer and patient surveys share"
+  - label: "Always on"
+    value: "Two Postgres databases, $26.95 and $26.94, almost all of the estimator's and the planner's bills"
   - label: "Scale to zero"
-    value: "The estimator's Cloud Run cost $0.14 because it scales to zero between consults"
-  - label: "One warm instance"
-    value: "$7.14 of the forms project's $8.62, so the first patient never waits on a cold start"
-  - label: "An AI app"
-    value: "The CT scan checker cost $61.76; all its services, scoring included, used $0.68 of Cloud Run"
-  - label: "Not measured yet"
-    value: "Eight projects whose billing export only switched on October 28, 2026"
+    value: "The estimator's Cloud Run cost $0.10 in November because it scales to zero between consults"
+  - label: "First full month"
+    value: "November is the first month the billing export measured every Hybridge project"
 ---
 
-## How much does it cost to run 45 services on Google Cloud?
+## How much does a dental practice's Google Cloud cost a month?
 
-The six Hybridge projects with a measured month cost $131.71 on Google Cloud from October 1 to 28, 2026, net of credits. Most of it goes to the parts that never sleep: two small Postgres databases, one VM and one warm instance came to $76.55.
+In November 2026 every Hybridge project on Google Cloud came to $405.63, net of credits. It is the first month the billing export measured every Hybridge project that bills. Vertex AI, which bills Gemini and Google's other models, was the biggest line at $143.19, then Cloud Run at $112.36.
 
-Hybridge is a dental implant practice with offices in Rochester, Buffalo and Syracuse and its own lab. I run 45 live services for it across 14 Google Cloud projects, mapped in [the platform post](/posts/platform). Six of those projects have a measured month. The other eight do not yet, because their billing export only switched on October 28, 2026.
+Hybridge is a dental implant practice with offices in Rochester, Buffalo and Syracuse and its own lab. I was its first engineer and now lead a small team. Today 50 live services run for it across 15 Google Cloud projects, mapped in [the platform post](/posts/platform). The engineer I manage built most of Smile Design's four.
 
-## What did each project cost in October?
+## What did each project cost in November?
 
-Net of credits, in US dollars, October 1 to 28, from the standard billing export:
+Net of credits, in US dollars, November 1 to 30, from the billing export:
 
-| Project | What runs there | Oct 1 to 28 | Biggest line item |
+| Project | What runs there | November | Biggest line |
 |---|---|---|---|
-| [CBCT scan validator](/architecture/cbct-scan-validator) | Scan checker, review app, training data jobs, SFTP VM | $61.76 | Cloud Run jobs CPU, $30.91 |
-| [Treatment estimator](/architecture/treatment-estimator) | Estimator app and its Postgres | $33.88 | Cloud SQL instance, $23.45 |
-| [Capacity planner](/architecture/capacity-planner) | Planner app, minute sync and its Postgres | $27.07 | Cloud SQL instance, $23.45 |
-| [Hybridge Forms](/architecture/hybridge-forms) | Public forms, dashboard, delivery worker, nightly checks | $8.62 | Warm instance CPU, $4.76 |
-| [Launchpad](/architecture/launchpad) | Board, request relay, the retired June board | $0.32 | Secret Manager, $0.20 |
-| [Doctor Portal](/architecture/doctor-portal) | Portal on sample data, a parked duplicate list | $0.06 | Secret Manager, $0.05 |
-| **Six projects** | | **$131.71** | |
+| [CDF Patient Hub](/architecture/patient-dashboard) | CDF dashboard, Denticon sync, PDF renderer, surveys | $128.90 | Cloud Run, $59.63 |
+| [NPC Coach](/architecture/npc-coach) plus other Gemini, video and image work | Call grading and other model work | $113.26 | Vertex AI, $110.91 |
+| [Doc Coach](/architecture/doc-coach) | Consult grader and report cards | $45.55 | Cloud Run, $32.38 |
+| [Capacity planner](/architecture/capacity-planner) | Planner, minute sync and its Postgres | $28.74 | Cloud SQL, $26.94 |
+| [Treatment estimator](/architecture/treatment-estimator) | Estimator and its Postgres | $27.63 | Cloud SQL, $26.95 |
+| [Marketing data](/architecture/marketing-warehouse) | Source pulls, warehouse, Data connector | $23.86 | BigQuery, $11.49 |
+| [CBCT scan validator](/architecture/cbct-scan-validator) | Scan checker, review app, training data job, SFTP VM | $17.33 | The SFTP VM, $12.08 |
+| [Hybridge Forms](/architecture/hybridge-forms) | Forms, dashboard, delivery, nightly checks | $8.39 | Cloud Run, $7.19 |
+| [Smile Design](/architecture/smile-design) | API, engine, lab and phone web apps | $7.88 | Cloud SQL, $4.66 |
+| [Daily Sales Report](/architecture/daily-sales-report) | Pipeline and dashboard | $1.15 | Cloud Run, $0.56 |
+| [Doctor Portal](/architecture/doctor-portal) | Portal and a parked intake app | $0.77 | Secret Manager, $0.28 |
+| [Launchpad](/architecture/launchpad) | Board, request relay, the retired June board | $0.68 | Secret Manager, $0.25 |
+| [Websites](/architecture/hybridge-website) | Two previews | $0.65 | Gemini images, $0.54 |
+| [Cowork Dashboard](/architecture/cowork-dashboard) | Ingest and dashboard | $0.62 | Cloud Run, $0.25 |
+| [Reconciliation](/architecture/reconciliation) | Billing and notes check | $0.22 | Image storage, $0.22 |
+| **Every Hybridge project** | | **$405.63** | |
 
-Forms is a partial month, since its first cost landed on October 6. The Doctor Portal went live on the 28th, a day that was still loading when I queried, so its own month is not in this number.
+Three more projects billed nothing. Smile Design started billing on November 11, and I switched the website previews off on November 24.
 
-## Why is the database most of the bill?
+## Where does the money go?
+
+Added up by service across every project: Vertex AI $143.19, Cloud Run $112.36, Cloud SQL $58.55, Firestore $50.66, the SFTP VM $12.08 and BigQuery $11.49. Everything else, from image storage to secrets and schedulers, came to $17.30.
+
+Most of the Vertex AI line, $110.91, sits in the project NPC Coach shares with other Gemini, video and image work, so the coach's own share is not measured. Doc Coach's Gemini came to $12.44 and the CDF project's to $15.48.
+
+## Why is the database still a big line?
 
 A Cloud SQL instance bills every hour it exists. The apps beside it bill only while they answer a request.
 
-The estimator's Cloud SQL came to $33.20 of its $33.88, and $23.45 of that is the small instance alone. The planner's came to $24.98 of $27.07: the same $23.45 instance plus $1.53 of storage. For that the planner gets managed Postgres with daily backups and point in time recovery.
+The estimator's Cloud SQL came to $26.95 of its $27.63, and the planner's to $26.94 of $28.74. For that the planner gets managed Postgres with daily backups and point in time recovery.
 
-The apps themselves cost cents. The estimator's Cloud Run was $0.14 for the month, because it scales to zero between consults. [Open the estimator's drawing](/architecture/treatment-estimator) to see the database next to the app.
+The apps themselves cost cents. The estimator's Cloud Run was $0.10 for the month, because it scales to zero between consults.
 
 ## What does a sync every minute cost?
 
-All of the planner's Cloud Run time from October 1 to 28 came to <span class="egg" tabindex="0" data-egg="October 1 to 28 holds 40,320 minutes. Even if the sync had used every cent of it, each run cost well under a hundredth of a cent.">$1.29</span>. That covers the sync Cloud Scheduler fires every minute and every page people opened. The scheduler job itself cost $0.09.
+All of the planner's Cloud Run time in November came to <span class="egg" tabindex="0" data-egg="November holds 43,200 minutes. Even if the sync had used every cent of it, each run cost well under a hundredth of a cent.">$0.94</span>. That covers the sync Cloud Scheduler fires every minute and every page people opened.
 
-It stays small because most minutes move only the rows that changed, with a full read at least once an hour to heal anything a delta missed. Open boards ask a tiny endpoint whether anything changed before they offer a refresh. [Open the planner's drawing](/architecture/capacity-planner) and press Replay to watch the minute sync run.
+It stays small because most minutes move only the rows that changed. [Open the planner's drawing](/architecture/capacity-planner) and press Replay to watch the minute sync run.
 
 ## When is one warm instance worth paying for?
 
-When a person outside the company should never wait. Hybridge Forms keeps one public instance warm, so the first patient of the morning never waits on a cold start. That instance was $7.14 of the project's $8.62. Requests across the public forms, the dashboard and the delivery worker came to $0.56, and the nightly check job to $0.03.
+When a person outside the company should never wait. Hybridge Forms keeps one public instance warm, so the first patient of the morning never waits on a cold start. All of the project's Cloud Run, that instance and every request, came to $7.19 of its $8.39.
 
-No other service in these six projects shows a warm instance charge. Launchpad's whole project cost $0.32, most of it the retired June board's secrets and sync job, and request time for its three services came to under two cents. The [Denticon sync](/architecture/denticon-sync) also keeps one instance warm, because Denticon wants a webhook answered within ten seconds. Its project is one of the eight not measured yet.
+Doc Coach keeps one instance warm only from 7 AM to 7 PM, with CPU always on because the work runs after it answers Zoom. Its Cloud Run came to $32.38. The [Denticon sync](/architecture/denticon-sync) keeps one warm all day, because Denticon wants a webhook answered within ten seconds. Its project's Cloud Run, shared with the CDF dashboard, the renderer and the surveys, came to $59.63.
 
 ## What does an AI app cost to run?
 
-The one AI system with a measured month is the [CBCT scan validator](/architecture/cbct-scan-validator), which flags unusable dental CT scans before the design team opens a case. It cost $61.76.
+Doc Coach is the clearest case, because its project holds nothing else. Gemini scoring every consult, writing the chart notes and the weekly report cards came to $12.44 of its $45.55 in November.
 
-Scoring a scan is the cheap part. A frozen dental segmentation encoder compiled for CPU runs on Cloud Run and scales to zero, and all the CBCT services together, the validator and the review app included, used $0.68 of Cloud Run. Training runs on my laptop's GPU, so model training adds nothing to this bill.
+In the [CBCT scan validator](/architecture/cbct-scan-validator), scoring a scan runs on CPU on Cloud Run and scales to zero. On October 28 the job that turns labeled scans into training data moved from every five minutes to once a day at 6 AM. From October 1 to 28 that job had cost $45.54. In November all of the project's Cloud Run, the validator, the review app and that job together, came to $0.26.
 
-The money goes to the parts around the model. Cloud Run jobs that turn labeled scans into training data cost $45.54. The main one woke every five minutes until October 28 and now runs once a day at 6 AM; the drop is not measured yet. The always on SFTP VM that trades files with the lab's case system cost $11.23.
-
-The apps that call Gemini, including Doc Coach, NPC Coach, the patient survey reports and the Daily Sales Report, sit in projects whose export switched on October 28. Their model spend is not measured yet.
+What is left is the always on SFTP VM that trades files with the lab's scan system, $12.08 of the project's $17.33.
 
 ## What costs more than the compute?
 
-In three of the six projects, Secret Manager cost more than Cloud Run. The estimator's secrets came to $0.39 against $0.14 of Cloud Run. Launchpad's came to $0.20 against $0.04. The Doctor Portal project's came to $0.05 against less than a cent.
+In four projects, Secret Manager cost more than Cloud Run. The estimator's secrets came to $0.40 against $0.10 of Cloud Run. Launchpad's came to $0.25 against $0.11, the Doctor Portal's to $0.28 against $0.18, and Smile Design's to $0.21 against $0.08.
 
 At this size, an app that scales to zero costs less than the secrets it reads.
 
 ## How were these numbers measured?
 
-From Google Cloud's standard billing export in BigQuery, with read only SELECT queries on October 29, 2026. Net is cost plus credits, in US dollars, by Pacific usage day, which is the billing console's day. October 28 was still loading when I queried, so its last hours are missing. As a check, September summed the same way came within five cents of the invoice month.
+From Google Cloud's billing exports in BigQuery, with read only SELECT queries. November 1 to 30, 2026, by Pacific usage day, which is the billing console's day. Net is cost plus credits, in US dollars. Usage rows only: tax posts separately and is left out.
 
-The standard export carries no service name for Cloud Run, so where a project runs several services the figure covers all of them. Tax posts separately, and October's had not posted yet.
+Every Hybridge project that bills is in an export with a full November. Two projects have no billing linked, so they cost nothing. The lab payment reminders project was created in December, so it has no November. Projects outside Hybridge are left out.
 
-Not measured yet: the projects that hold the CDF and patient surveys, marketing data, the Cowork Dashboard, the Daily Sales Report, Doc Coach, NPC Coach, Reconciliation and the websites. Their billing export switched on October 28, 2026 and had delivered no rows when I checked, so there is no measured month for them.
+The export carries no service name for Cloud Run, so where a project runs several services the figure covers all of them. Firestore shows up in the export under App Engine. Until October 28 the export covered only six projects, so earlier months are partial and I do not compare them with this one.
 
 What I would keep: scale to zero on everything that can sleep, and keep something on all the time only where a database or a waiting person needs it.

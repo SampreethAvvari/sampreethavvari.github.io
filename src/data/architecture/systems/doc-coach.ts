@@ -30,8 +30,9 @@ const arch: Architecture = {
     { value: "2.7", unit: "min", label: "median from transcript to sent report in October, 9 in 10 under 3.8" },
     // app/api_lookup.py allowlist, pinned by a test (commit 87c3fc4).
     { value: "0", label: "score fields the one machine route can return, by allowlist and test" },
-    // BigQuery audit table, distinct meetings with a completed QA run.
-    { value: "471", unit: "consults", label: "scored live from May 19 to Oct 28 across Rochester, Buffalo and Syracuse" },
+    // BigQuery zoom_pipeline_audit.events, distinct meeting_uuid with pipeline_complete
+    // and artifact_kind qa, May 19 to Dec 29 2026 (NUMBERS-dec2026.md, the same query as October).
+    { value: "609", unit: "consults", label: "scored live from May 19 to Dec 29 across Rochester, Buffalo and Syracuse" },
     // commits-index.csv first commit 22dc199 at 7:28 PM May 19; audit table first pipeline_complete (qa) at 8:36 PM.
     { value: "68", unit: "min", label: "from the first commit on May 19 to the first live consult graded that night" },
   ],
@@ -133,9 +134,19 @@ const arch: Architecture = {
     { title: "Scores stay in DocReview", body: "The one route another service can call is an allowlist with no score fields, and it fails closed when its secret is missing.", source: "zoom-transcript-pipeline/app/api_lookup.py:14" },
     { title: "No transcript text in logs", body: "The JSON logger redacts emails, phones and record numbers. Scoring failures log token counts and the finish reason, never the text.", source: "zoom-transcript-pipeline/app/logging_config.py:1" },
   ],
-  // hybridge-zoom-pipeline bills to account 01257B, whose export was switched on
-  // Oct 28, 2026 and is still empty (project-docs/fde-refresh/costs/by-project.csv).
-  cost: null,
+  // project-docs/fde-refresh/costs/2026-11-by-project.csv and 2026-11-by-service.csv:
+  // hybridge-zoom-pipeline 45.55 net, Nov 1 to 30. Cloud Run 32.38, Vertex AI 12.44,
+  // Artifact Registry 0.42, Secret Manager 0.30, App Engine (Firestore) 0.01.
+  cost: {
+    total: "$46",
+    period: "in November",
+    method: "Measured from the Google Cloud billing export, November 1 to 30, net of credits. The project holds only Doc Coach. Most of it is Cloud Run, which keeps one instance warm from 7 AM to 7 PM.",
+    parts: [
+      { label: "Cloud Run, warm in office hours", usd: 32.38 },
+      { label: "Gemini on Vertex AI", usd: 12.44 },
+      { label: "Image registry, secrets, Firestore", usd: 0.73 },
+    ],
+  },
   live: {
     mode: "event",
     label: "Trace a finished consult",

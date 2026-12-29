@@ -16,7 +16,7 @@ export const docCoach: Tour = {
   metrics: [
     { label: "Delivery SLO", value: "< 10 min", sub: "transcript ready to inbox" },
     { label: "Scoring", value: "7 criteria · 70 pts", sub: "25 sub criteria, versioned rubric" },
-    { label: "Consults scored", value: "471", sub: "live from May 19 to Oct 28, three offices" },
+    { label: "Consults scored", value: "609", sub: "live from May 19 to Dec 29, three offices" },
     { label: "Auto reports", value: "2 / week+month", sub: "zero clicks, scheduled" },
   ],
   concepts: ["Structured outputs", "JSON Schema validation", "LLM evals", "Identity resolution", "Prompt versioning", "Idempotent pipelines"],

@@ -125,9 +125,20 @@ const arch: Architecture = {
     { title: "Staging is stated, not guessed", body: "Staging is an explicit mode on the option. Reading empty tooth lists as no staging once sent every Hybridge case to a manual build.", source: "packages/core/src/generate.ts:140" },
     { title: "Unvalidated means a banner", body: "A master not transcribed from the practice prints a draft, not clinically reviewed banner on screen, PDF and Word. All 11 are validated.", source: "packages/core/src/render/text.ts:15" },
   ],
-  // No bill of its own: it runs inside estimator-prod, whose cost is on the
-  // treatment-estimator page.
-  cost: null,
+  // project-docs/fde-refresh/costs/2026-11-by-project.csv and 2026-11-by-service.csv:
+  // hybridge-estimator 27.63 net, Nov 1 to 30. Cloud SQL 26.95, Secret Manager 0.40,
+  // Artifact Registry 0.18, Cloud Run 0.10.
+  cost: {
+    total: "$28",
+    period: "in November",
+    method: "Measured from the Google Cloud billing export, November 1 to 30, net of credits, for the whole estimator project. Treatment sequences run inside the estimator app, so this is the bill they share with it. The always on database is almost all of it.",
+    parts: [
+      { label: "Cloud SQL, always on", usd: 26.95 },
+      { label: "Secret Manager", usd: 0.4 },
+      { label: "Image registry", usd: 0.18 },
+      { label: "Cloud Run, per request", usd: 0.1 },
+    ],
+  },
   live: {
     mode: "event",
     label: "A coordinator opens a plan",

@@ -112,9 +112,22 @@ const arch: Architecture = {
     { title: "A webhook is a hint", body: "Nothing in a notification is stored as data or picks a code path. The worst a bad one can do is one extra authenticated fetch of a slice that is ours.", source: "app/api/denticon/slices/[secret]/route.ts:39" },
     { title: "Deletes leave a mark", body: "A Delete slice marks the mirror document deleted upstream. A chart that vanished while another record points at it would be worse than one that says what happened.", source: "lib/denticon/slice-worker.ts:31" },
   ],
-  // hybridge-assessment-dev is not measured: its billing export has 0 rows
-  // (enabled 2026-10-28). project-docs/fde-refresh/costs/by-project.csv
-  cost: null,
+  // project-docs/fde-refresh/costs/2026-11-by-project.csv and 2026-11-by-service.csv:
+  // hybridge-assessment-dev 128.90 net, Nov 1 to 30. Cloud Run 59.63, App Engine 50.46
+  // (Firestore: in October's SKU rows every App Engine line was Cloud Firestore),
+  // Vertex AI 15.48, then Cloud Build 1.28, Secret Manager 1.15, Artifact Registry 0.70,
+  // Cloud Scheduler 0.19, Cloud Storage 0.01 (3.33 together).
+  cost: {
+    total: "$129",
+    period: "in November",
+    method: "Measured from the Google Cloud billing export, November 1 to 30, net of credits, for the whole project. The sync shares the project with the CDF dashboard, the PDF renderer and the patient surveys. The export cannot split Cloud Run by service, and Firestore shows up in it under App Engine.",
+    parts: [
+      { label: "Cloud Run, every service", usd: 59.63 },
+      { label: "Firestore, billed as App Engine", usd: 50.46 },
+      { label: "Gemini on Vertex AI", usd: 15.48 },
+      { label: "Builds, secrets, images, scheduler", usd: 3.33 },
+    ],
+  },
   // Confirmed with `gcloud scheduler jobs list --project=hybridge-assessment-dev
   // --location=us-central1` on 2026-10-29: denticon-slice-worker */10 * * * * UTC.
   live: {

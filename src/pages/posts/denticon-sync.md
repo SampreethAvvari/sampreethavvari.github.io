@@ -81,6 +81,6 @@ const want = Buffer.from(expected.trim());
 
 Four services read the mirror and none holds a Denticon credential: the CDF's patient list, the estimator's day through the registry, the capacity planner every minute through the registry, and the report renderer before it emails a patient.
 
-Its cost is not measured: the billing export for its project only switched on Oct 28, 2026, so there is no measured month yet.
+Its project cost $128.90 in November, a bill it shares with the CDF dashboard, the PDF renderer and the patient surveys.
 
 What I would keep: run the scheduled job by hand on day one and read what it actually did.

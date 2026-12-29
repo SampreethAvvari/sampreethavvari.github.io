@@ -90,6 +90,6 @@ The VP of Finance gets the report each weekday morning from their own account, a
 
 The accuracy is the VP's work: the spec measured current month revenue error falling from 4.2 percent early in the month to 1.5 percent late. My part is keeping the 6:20 run on that same model, with the 15 acceptance values pinned in its tests.
 
-The billing export for this project only switched on October 28, 2026, so there is no measured month of cost yet. I never timed the old routine, so I claim no minutes saved. Whether the live bands hold 68 percent needs more closed months.
+The project, pipeline and dashboard together, cost $1.15 on Google Cloud in November, 56 cents of it Cloud Run. I never timed the old routine, so I claim no minutes saved. Whether the live bands hold 68 percent needs more closed months.
 
 What I would keep: the acceptance values as the first commit, and a language model that only restates numbers code has already checked.

@@ -122,9 +122,22 @@ const arch: Architecture = {
     { title: "A secret per caller", body: "The estimator and the planner each have their own bearer, compared in constant time, trimmed, and closed when unset. Revoking one does not blind the other.", source: "lib/registry/auth.ts:36" },
     { title: "Proven filters only", body: "A query parameter not on the proven list throws before the request leaves. Proven means totalCount changed, not that the call returned 200.", source: "lib/denticon/paging.ts:121" },
   ],
-  // hybridge-assessment-dev is not measured: its billing export has 0 rows
-  // (enabled 2026-10-28). project-docs/fde-refresh/costs/by-project.csv
-  cost: null,
+  // project-docs/fde-refresh/costs/2026-11-by-project.csv and 2026-11-by-service.csv:
+  // hybridge-assessment-dev 128.90 net, Nov 1 to 30. Cloud Run 59.63, App Engine 50.46
+  // (Firestore: in October's SKU rows every App Engine line was Cloud Firestore),
+  // Vertex AI 15.48, then Cloud Build 1.28, Secret Manager 1.15, Artifact Registry 0.70,
+  // Cloud Scheduler 0.19, Cloud Storage 0.01 (3.33 together).
+  cost: {
+    total: "$129",
+    period: "in November",
+    method: "Measured from the Google Cloud billing export, November 1 to 30, net of credits, for the whole project. The registry runs inside the CDF dashboard, which shares the project with the Denticon sync, the PDF renderer and the patient surveys. The export cannot split Cloud Run by service, and Firestore shows up in it under App Engine.",
+    parts: [
+      { label: "Cloud Run, every service", usd: 59.63 },
+      { label: "Firestore, billed as App Engine", usd: 50.46 },
+      { label: "Gemini on Vertex AI", usd: 15.48 },
+      { label: "Builds, secrets, images, scheduler", usd: 3.33 },
+    ],
+  },
   live: {
     mode: "interval",
     label: "Next slice run",

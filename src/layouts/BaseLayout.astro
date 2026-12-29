@@ -12,7 +12,7 @@ import "../styles/landing.css";
 
 const {
   title,
-  description = "Sampreeth Avvari, forward deployed engineer in New York. The only engineer at a three office dental implant practice, running about 45 services, each drawn with its parts, failure paths and monthly cost.",
+  description = "Sampreeth Avvari, forward deployed engineer in New York. The first engineer at a three office dental implant practice, now leading a small team, running about 50 services, each drawn with its parts, failure paths and monthly cost.",
   footerVariant = "default",
   // Optional LCP image to preload (an AVIF path). Pages pass their above-the-fold
   // hero/cover so the browser fetches it before it discovers the <img> in markup.
@@ -54,7 +54,7 @@ const jsonLd = graph([
   personNode(base, {
     image: info.picture,
     email: info.contact.email,
-    description: "Forward deployed engineer in New York. The only engineer at a three office dental implant practice, building and running its software, and a filmmaker.",
+    description: "Forward deployed engineer in New York. The first engineer at a three office dental implant practice, now leading a small team, co-CTO at QLaws, and a filmmaker.",
   }),
   websiteNode(base, "Sampreeth Avvari: forward deployed engineer. Systems, architecture drawings with real costs, writing and films."),
   ...(crumbs?.length ? [breadcrumbNode(base, crumbs)] : []),

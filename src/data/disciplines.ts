@@ -121,7 +121,7 @@ export const disciplines: Discipline[] = [
         img: "/doc-coach.png",
         href: "/posts/clinical-rag",
         highlights: [
-          "471 consults scored live from May 19 to Oct 28 across three offices",
+          "609 consults scored live from May 19 to Dec 29 across three offices",
           "Three layer doctor identity: Zoom participants, then transcript speakers, then names Gemini pulls out",
           "Truncation and schema failures handled apart; no second scoring attempt needed in October",
           "Weekly and monthly report cards for every doctor, with nobody pressing send",
@@ -136,7 +136,7 @@ export const disciplines: Discipline[] = [
         img: "/npc-coach.png",
         href: "/posts/npc-coach",
         highlights: [
-          "690 real calls graded by October 29; in October the median grade came 14 minutes after the call ended",
+          "970 real calls graded by December 28; in October the median grade came 14 minutes after the call ended",
           "Hard gates show as a flag beside the score: a call can score 84 and still carry a missed gate",
           "The model returns integers and gate answers; plain Python does the 40/40/20 math",
           "Booking rate is not graded. The playbook calls a patient who books to get off the phone a failure of advocacy",
@@ -229,7 +229,7 @@ export const disciplines: Discipline[] = [
     tagline:
       "Embedded with doctors, finance, and ops. Find the real problem, ship into their workflow, teach them to run it.",
     summary:
-      "As the only engineer at a dental implant company, I sit with the person who has the problem, ship into their tools, then train them.",
+      "As the first engineer at a dental implant company, I sit with the person who has the problem, ship into their tools, then train them.",
     narrative: [
       "My role at Hybridge is titled AI engineer, and the work is embedded engineering: the people I build for are surgeons, a VP of finance, treatment coordinators, an operations lead and the lab, and none of them write tickets. Requirements live in their spreadsheets, their meeting transcripts and their workarounds. The discovery work is the work.",
       "The leadership dashboard is the cleanest example. It joined patients to leads by name, and in a June review one office's consults read zero. I measured the join, moved it to the patient boards' own connect column, and the fix linked almost every patient to a lead. Later the finance lead filed a request in the dashboard's own Feature requests tab, and it was live 19 minutes later.",
@@ -241,7 +241,7 @@ export const disciplines: Discipline[] = [
       { lead: "Discovery is the work.", text: "Requirements live in their spreadsheets, meeting transcripts and workarounds, so that is where I dig." },
       { lead: "Build where they work.", text: "The planner started from the operations lead's own workbook, and the doctor portal from the lab lead's own mockup." },
       { lead: "Fix the data first.", text: "Fixing the broken patient to lead join linked almost every patient to a lead." },
-      { lead: "Ask, then ship.", text: "Six apps share one feature request list, and a request filed on October 28 was live 19 minutes later." },
+      { lead: "Ask, then ship.", text: "Seven apps share one feature request list, and a request filed on October 28 was live 19 minutes later." },
       { lead: "The honest no.", text: "My CRM blueprint tells leadership plainly: without funded engineering, stay on the current vendor." },
     ],
     strengths: [
@@ -308,7 +308,7 @@ export const disciplines: Discipline[] = [
         name: "Launchpad",
         status: "In production",
         oneLiner:
-          "Every Hybridge app on one board, the work in progress for four leaders, and one feature request list six apps share.",
+          "Every Hybridge app on one board, the work in progress for four leaders, and one feature request list seven apps share.",
         img: "/launchpad.png",
         href: "/posts/launchpad",
         highlights: [
@@ -491,7 +491,7 @@ export const disciplines: Discipline[] = [
       },
     ],
     articles: [
-      { title: "A dental CT scan checker in 37 days, on CPU, for $62 in October", href: "/posts/cbct-scan-validator", img: "/cbct-validator.png" },
+      { title: "A dental CT scan checker in 37 days, on CPU, for $17 in November", href: "/posts/cbct-scan-validator", img: "/cbct-validator.png" },
       { title: "The finance forecast now builds itself by 6:25 every weekday", href: "/posts/daily-sales-report", img: "/daily-sales-report.png" },
       { title: "I taught Llama 3 to argue with a judge trained on Reddit deltas", href: "/posts/llama-rlhf", img: "/llm-persuasion.png" },
       { title: "Loan Radar: training and serving that load one saved transform", href: "/posts/loan-radar-mlops", img: "/loan-radar.png" },
@@ -512,12 +512,12 @@ export const disciplines: Discipline[] = [
       "Every AI system I ship sits in software built to last: databases that enforce their rules, strict typing, tests that run before a deploy, and runbooks.",
     narrative: [
       "My favorite class of bug is the one the database makes impossible. The treatment estimator keeps four fields on every saved line (price, tier, label and price book version) and reads them back as saved, because a patient quoted in March deserves the same number in September, and a policy memo is weaker than a constraint.",
-      "I hold solo projects to team standards, because when you're the only engineer there is no one else to catch it: strict typing, golden tests against the system being replaced, idempotency at every boundary so replays never duplicate, and deploys that run from a clean checkout.",
+      "I hold solo projects to team standards, because when you're the only engineer on a system there is no one else to catch it: strict typing, golden tests against the system being replaced, idempotency at every boundary so replays never duplicate, and deploys that run from a clean checkout.",
       "The discipline pays off in unglamorous ways. The capacity planner's engine reproduces all 360 day cells of the old workbook on every test run. Before the leadership dashboard moved to Cloud Run, the old code ran against the same exports and every metric was diffed. The capacity planner cannot write to Denticon, because a test fails the build if a write method appears.",
     ],
     points: [
       { lead: "Quotes that never drift.", text: "Every saved line keeps its price, tier, label and price book version, so a later price change never reaches it." },
-      { lead: "Team standards, solo.", text: "Strict typing and golden tests, because when I'm the only engineer, no one else catches it." },
+      { lead: "Team standards, solo.", text: "Strict typing and golden tests, because when I'm the only engineer on a system, no one else catches it." },
       { lead: "Safe to run twice.", text: "Idempotency at every boundary, so a replay never duplicates anything." },
       { lead: "Read only, by test.", text: "The capacity planner has 0 write methods toward Denticon, held there by a test that fails the build." },
       { lead: "Golden against the old system.", text: "The planner's engine reproduces 360 of 360 day cells from the workbook it replaced." },
@@ -680,7 +680,7 @@ export const disciplines: Discipline[] = [
       { title: "Visit plans generated from the practice's own masters", href: "/posts/treatment-sequence", img: "/treatment-sequence.png" },
       { title: "Website lead forms built so no inquiry is ever lost", href: "/posts/hybridge-forms", img: "/hybridge-forms.png" },
       { title: "No more green checks on consults that never emailed", href: "/posts/pipeline-ghosting", img: "/pipeline-ghosting.png" },
-      { title: "How one engineer runs 45 services for a three office practice", href: "/posts/platform", img: "/platform.png" },
+      { title: "50 live services run a three office dental practice and its lab", href: "/posts/platform", img: "/platform.png" },
     ],
     heroImg: "/discipline-sde.png",
   },

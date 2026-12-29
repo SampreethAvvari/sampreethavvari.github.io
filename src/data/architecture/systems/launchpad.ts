@@ -30,14 +30,15 @@ const arch: Architecture = {
     { value: "1", unit: "editor", label: "moves or edits a card. Four leaders read Work and History, and everyone else sees Apps" },
     // Live Firestore launchpad_projects read, status and kind fields only, 2026-10-29.
     { value: "38", unit: "projects", label: "on one board on Oct 29, 2026, 22 of them live" },
-    { value: "21", unit: "edits", label: "logged since launch, each with who, when, and every field's old and new value" },
+    // Launchpad Firestore feature_requests read 2026-12-29, deleted left out (NUMBERS-dec2026.md).
+    { value: "0.9", unit: "days", label: "median from a request filed to marked done; 91 of 108 filed from Oct 26 to Dec 29, 2026 are done" },
   ],
   svg,
   views: [
     { id: "open-an-app", label: "Open any app", focus: ["staff", "iap", "app", "board", "projects"], note: "Anyone with a Hybridge Google account passes IAP and sees every app, grouped by status." },
     { id: "work", label: "Work and History", focus: ["leaders", "iap", "app", "board", "changes"], note: "Four leaders also see what is being built now, next, stalled and shipped, and every change with its date." },
     { id: "one-editor", label: "One editor, every edit logged", focus: ["editor", "iap", "app", "projects", "changes"], note: "Only the owner moves or edits a card. The project and its history entry save in one Firestore transaction." },
-    { id: "requests", label: "Same image, second job", focus: ["board", "app", "relay"], note: "The same image runs again as launchpad-requests, the relay six other apps call. It has its own drawing." },
+    { id: "requests", label: "Same image, second job", focus: ["board", "app", "relay"], note: "The same image runs again as launchpad-requests, the relay seven other apps call. It has its own drawing." },
   ],
   parts: {
     leaders: {
@@ -99,7 +100,7 @@ const arch: Architecture = {
     relay: {
       kind: "My service",
       owner: "mine",
-      what: "The same image deployed a second time with relay mode on, as launchpad-requests: the feature request relay six other apps call. It answers only the request API and a health check, and has its own drawing.",
+      what: "The same image deployed a second time with relay mode on, as launchpad-requests: the feature request relay seven other apps call. It answers only the request API and a health check, and has its own drawing.",
       source: "middleware.ts:13",
     },
     seed: {
@@ -116,7 +117,7 @@ const arch: Architecture = {
     { title: "Two instances seed at once", body: "The seed uses create(), which fails when the document exists, so a second instance cannot overwrite an early edit.", source: "lib/store/firestore.ts:56" },
   ],
   tuned: [
-    { title: "Scale to zero", body: "No minimum instances, at most two, 1 GiB each. Request time for all three services in the project came to under two cents in October.", source: "scripts/deploy.ps1:263" },
+    { title: "Scale to zero", body: "No minimum instances, at most two, 1 GiB each. All Cloud Run in the project, three services, came to $0.11 in November.", source: "scripts/deploy.ps1:263" },
     { title: "One store, two homes", body: "A JSON file on my laptop, Firestore when deployed, behind one small interface the tests fake.", source: "lib/store/index.ts:36" },
     { title: "History without an index", body: "One project's history is short, so it is sorted in memory instead of with a composite Firestore index.", source: "lib/store/firestore.ts:105" },
   ],
@@ -125,18 +126,19 @@ const arch: Architecture = {
     { title: "History is append only", body: "Each save writes the project and its history entry in one transaction. Entries are only ever created.", source: "lib/store/firestore.ts:87" },
     { title: "Deploy refuses a dirty tree", body: "Cloud Run builds the folder as it is, so the script stops on uncommitted files or any branch but main, then runs the tests and a build.", source: "scripts/deploy.ps1:141" },
   ],
-  // GCP billing export, account 013C47, Oct 1 to 28 2026, net of credits
-  // (project-docs/fde-refresh/costs/by-service.csv). Whole project: Launchpad,
-  // its relay, and the June board with its paused sync job and secrets.
+  // project-docs/fde-refresh/costs/2026-11-by-project.csv and 2026-11-by-service.csv:
+  // hybridge-dashboard 0.68 net, Nov 1 to 30. Secret Manager 0.25, App Engine 0.17
+  // (Firestore: in October's SKU rows every App Engine line was Cloud Firestore),
+  // Cloud Run 0.11, Artifact Registry 0.10, Cloud Scheduler 0.05.
   cost: {
-    total: "$0.32",
-    period: "in October",
-    method: "Measured from the Google Cloud billing export, October 1 to 28, net of credits, for the whole project. It holds Launchpad, its request relay and the June board it replaced, whose daily sync job and secrets make up most of the bill. Firestore does not show up at all.",
+    total: "$0.68",
+    period: "in November",
+    method: "Measured from the Google Cloud billing export, November 1 to 30, net of credits, for the whole project. It holds Launchpad, its request relay and the retired June board, so the relay and the board share this bill. Firestore shows up in the export under App Engine.",
     parts: [
-      { label: "Secret Manager, three secrets", usd: 0.2 },
-      { label: "Scheduler, the June sync job", usd: 0.04 },
-      { label: "Cloud Run, jobs and requests", usd: 0.04 },
-      { label: "Image registry", usd: 0.04 },
+      { label: "Secret Manager", usd: 0.25 },
+      { label: "Firestore, billed as App Engine", usd: 0.17 },
+      { label: "Cloud Run, every service", usd: 0.11 },
+      { label: "Image registry and scheduler", usd: 0.15 },
     ],
   },
   // Request driven: the only scheduler job in hybridge-dashboard is the June

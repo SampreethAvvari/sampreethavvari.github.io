@@ -2,7 +2,7 @@
 title: "Patient records on one Denticon chart, linked without guessing"
 date: "2026-10-06"
 layout: ../../layouts/PostLayout.astro
-description: "Our coordinators had four tabs and four ids for one patient. I built a read only Denticon mirror, a registry the other apps share, and record links that prove a match before they write."
+description: "Our coordinators had four tabs and four ids for one patient. I built a Denticon mirror, record links that prove a match before they write, and patient folders and uploads on the same chart."
 img_path: "/patient-dashboard.png"
 architecture: "patient-dashboard"
 img_alt: "CDF patient dashboard: the day's appointment list beside a patient profile with its journey checkpoints"
@@ -12,8 +12,8 @@ stats:
   - value: "453 of 453"
     label: "blind test against bookings: every time the record linker picked a chart, it was the right one"
     tone: "emerald"
-  - value: "259 links, 0 errors"
-    label: "records put onto their charts by the first backfill, each one audited and undoable"
+  - value: "435 of 484"
+    label: "Rochester patient folders the rule put on a chart by itself in the first dry run; a person links the rest"
     tone: "blue"
   - value: "2.6 minutes"
     label: "how far the Denticon mirror trailed the practice once its sync ran on a timer, down from 6.0 days"
@@ -22,15 +22,15 @@ facts:
   - label: "Problem"
     value: "Coordinators had four tabs and four ids for one patient, and the Denticon id joined nothing."
   - label: "What I built"
-    value: "A staff dashboard that puts each patient's intake, consult, estimates and appointments on one Denticon chart."
+    value: "A staff dashboard that puts each patient's intake, consult, estimates, visits and pictures on one Denticon chart."
   - label: "Who uses it"
-    value: "Coordinators and office staff at all three offices; it opens on the day's appointment book."
+    value: "Coordinators and office staff at all three offices, each seeing only their own; it opens on the day's appointment book."
   - label: "Outcome"
     value: "The linker was right 453 of 453 times blind, and its first backfill made 259 links with 0 errors."
   - label: "Runs on"
     value: "Cloud Run and Firestore, reading a read only Denticon mirror that one sync service keeps."
   - label: "Built"
-    value: "Live June 23, 2026; joined to Denticon charts on September 29, when the sync read the live practice."
+    value: "Live June 23, 2026; on Denticon charts since September 29; patient folders since November 3; uploads by appointment since December 14."
 ---
 
 ## The problem
@@ -43,27 +43,27 @@ So the tabs stayed apart on purpose. Merging two records because the names look 
 
 ## What I built
 
-The CDF dashboard is the staff screen for every patient at our three offices. It opens on the day's appointment book with that day's intakes beside it. Click a patient and one profile holds the intake, the recorded consult and its note, the estimates, the appointments and uploads, joined on the Denticon id.
+The CDF dashboard is the staff screen for every patient at our three offices. Click a patient and one profile holds the intake, the recorded consult and its note, the estimates, the appointments, and the pictures and scans, joined on the Denticon id. Each person sees only the offices they are given, and every profile opened or file downloaded leaves a line in a log.
 
-Three pieces make that work. A sync service is the only thing holding Denticon credentials, and it keeps a read only mirror in Firestore. A small registry API serves that mirror to the estimator and the capacity planner, each with its own secret. And a record linker puts an outside record on a chart only when it can prove which one, and hands the rest to a person. [Open the drawing](/architecture/patient-dashboard), and the registry has [its own](/architecture/cdf-registry).
+Three pieces make that work: a sync service that alone holds the Denticon credentials and keeps a read only mirror in Firestore, a registry API that serves the mirror to our other apps, and a record linker that puts an outside record on a chart only when it can prove which one. [Open the drawing](/architecture/patient-dashboard), and the registry has [its own](/architecture/cdf-registry).
 
 ## The sprint
 
-The dashboard went up on June 23 as one row per survey, built between 6:52 PM and 12:54 AM. On August 28 it moved into its own repo.
+The dashboard went up on June 23 as one row per survey, built between 6:52 PM and 12:54 AM. Planet DDS confirmed our API access on September 9, and the first Denticon commit landed at 12:36 AM on September 15. On September 21 the mirror went on a timer.
 
-Planet DDS confirmed our API access on September 9. The first Denticon commit landed at 12:36 AM on September 15. On September 21 the mirror went on a timer, and the same day the Denticon credentials came off the dashboard.
+On September 29, at <span class="egg" tabindex="0" data-egg="The commit is titled The sync service reads the live practice. Its author, at that hour, was reading very little.">2:57 AM</span> the sync service switched to the live practice. The capacity planner's routes shipped at 4:58 AM, the first real webhooks found two faults, and the fix went out at 5:27 AM. That evening, between 6:44 PM and 1:33 AM, record links went live. The backfill ran that night: 259 links, 0 errors.
 
-On September 29, at <span class="egg" tabindex="0" data-egg="The commit is titled The sync service reads the live practice. Its author, at that hour, was reading very little.">2:57 AM</span> the sync service switched to the live practice. The capacity planner's routes shipped at 4:58 AM, the first real webhooks found two faults, and the fix went out at 5:27 AM. That evening every patient got a profile, and between 6:44 PM and 1:33 AM record links and intake links went live. The backfill ran that night: 259 links, 0 errors.
+On October 30 our operations lead asked to automate the profile pages a teammate built by hand from each patient's Drive folder. On November 3 at 12:50 PM the dashboard put Rochester's folders on their charts, sorted the pictures into the team's order, and made that page as a PDF. Syracuse's folders went live between 11:06 PM on November 4 and 12:04 AM.
 
-On October 15 the practice asked for a focus groups option on the experience survey. The survey shipped it at 1:00 PM and this dashboard's filter at 1:10 PM.
+At a December 10 meeting the operations lead asked for uploads sorted by appointment, and for the doctor's drawing from the consult note. Six appointment cards went live at 12:25 PM on December 14, the drawn pan on December 17, and lanes for X rays, the treatment sequence and the plan note on December 21. The same day the sync service started working out how far out each office books, every night at 4 AM, as our chief sales officer asked on December 11.
 
 ## The hard parts
 
 **Denticon says 200 when it ignored you.** The API ignores a query parameter it does not know and returns the whole table, so a misspelled filter looks fine. I transcribed the vendor's portal, 77 operations, and proved each filter by watching `totalCount` change. Fourteen made the list. Anything else throws before the request leaves.
 
-**The sync that had never run.** Putting the mirror on a timer on September 21 found four reasons it had never run by itself. The route was missing from the login allowlist, so the scheduler got a 307 to the sign in page and logged success. It only accepted a signed in person. It refreshed offices and providers and stopped. And every bearer secret carried a trailing <span class="egg" tabindex="0" data-egg="Sixty five characters in the environment, sixty four in every caller. Windows remembers how each line it wrote ended.">carriage return</span>, so the freshness check answered 401 to its own secret. That afternoon the mirror went from 6.0 days behind Denticon to 2.6 minutes.
+**The sync that had never run.** Putting the mirror on a timer on September 21 showed why it had never run by itself. The route was missing from the login allowlist, so the scheduler got a 307 to the sign in page and logged success. And every bearer secret carried a trailing <span class="egg" tabindex="0" data-egg="Sixty five characters in the environment, sixty four in every caller. Windows remembers how each line it wrote ended.">carriage return</span>, so the freshness check answered 401 to its own secret. That afternoon the mirror went from 6.0 days behind Denticon to 2.6 minutes.
 
-**A person's decision always wins.** I had the first matcher attacked from three angles before it wrote anything. The worst case: a parent and adult child with the same name, the family email only on the parent's chart. The child uses that email, the rule finds one chart and calls it certain. The review found 4 critical and 11 high distinct defects. What writes today was measured first: blind against consults whose chart the booking confirmed, the rules were right every time they picked, 453 of 453. Each write is one transaction that decides again on fresh reads, starting with who decided last:
+**A person's decision always wins.** I had the first matcher attacked from three angles before it wrote anything. The worst case: a parent and adult child with the same name, the family email only on the parent's chart. The child uses that email, the rule finds one chart and calls it certain. Measured blind against consults whose chart the booking confirmed, the rules were right every time they picked, 453 of 453. Each write is one transaction that decides again on fresh reads, starting with who decided last:
 
 ```ts
 // lib/links/store.ts
@@ -84,8 +84,8 @@ export async function applyMatcherDecision(db: Firestore, w: MatcherWrite): Prom
 
 ## Where it landed
 
-It is built for coordinators and office staff at all three offices, and Patients is the page it opens on. Intakes link on their own when a name and a booking agree, which on September 30 covered 81 of 103. I have not measured how often staff open a profile or what time it saves. The billing export for this project only switched on October 28, so there is no measured month of cost yet.
+It is built for coordinators and office staff at all three offices, and Patients is the page it opens on. On the nine plan notes saved by December 17, it cut the right drawn pan from eight and found none on the blank one. I have not measured how often staff open a profile or what time it saves. The project it shares with our survey app cost $129 in November.
 
 Still open: a Send intake button that mails a survey link already bound to the chart. Clinical notes cannot be written through the Denticon API, so they still reach the chart by paste.
 
-What I would keep: almost every bad bug here looked like success. A 200 with the whole table, a 307 logged as fine, an hourly sweep printing `swept=0/0` while every call failed. I found each one by running the thing and asking what it had actually done.
+What I would keep: almost every bad bug here looked like success, a 200 with the whole table or a 307 logged as fine. I found each one by running the thing and asking what it had actually done.

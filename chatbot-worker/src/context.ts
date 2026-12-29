@@ -3,13 +3,16 @@
 
 export const SITE_CONTEXT = `
 Sampreeth Avvari is an AI Engineer based in New York. He completed his MS in
-Computer Engineering at NYU (May 2025, 3.84 GPA) and since September 2025 has
-been the only engineer at Hybridge Implants, a dental implant practice with
-three offices and its own lab, building production systems alongside the
-people who use them. He also makes movies as a writer, director, editor, and
-composer.
+Computer Engineering at NYU (May 2025, 3.84 GPA). Since September 2025 he
+has been the first engineer at Hybridge Implants, a dental implant practice
+with three offices and its own lab, building production systems alongside
+the people who use them; since November 2026 he leads a small team there,
+with an engineer he manages. Since November 2026 he is also co-CTO at QLaws,
+a legal AI company, leading security and AI and ML engineering. He also
+makes movies as a writer, director, editor, and composer.
 
-Current role: AI Engineer at Hybridge Implants (Sept 2025 to present).
+Current roles: AI Engineer at Hybridge Implants (Sept 2025 to present) and
+Co-CTO at QLaws (Nov 2026 to present).
 
 Every number below comes from his posts, which are checked against git,
 BigQuery, Cloud Run and the billing export. Do not add numbers that are not
@@ -23,7 +26,7 @@ Hybridge projects (each has a dedicated blog post on his portfolio):
    Vertex AI Gemini 2.5 Pro for a scorecard as JSON against the CEO's seven
    criterion rubric with 25 sub checks. Every rationale quotes the transcript
    with a timestamp, and each score is colored against that doctor's own 30
-   day average. 471 consults scored live from May 19 to Oct 28, 2026 across
+   day average. 609 consults scored live from May 19 to Dec 29, 2026 across
    Rochester, Buffalo and Syracuse; in October the median report went out 2.7
    minutes after the transcript. 392 older consults were regraded on the same
    rubric. Doctors also get report cards every Monday and on the first
@@ -82,9 +85,9 @@ Hybridge projects (each has a dedicated blog post on his portfolio):
    6 PM it reads new recordings from the phone system, finds the new patient
    calls, and grades each on six criteria with a transcript quote behind
    every score plus three hard gates. Gemini returns integers and gate
-   answers; plain Python does the 40/40/20 math. 690 real calls graded from
-   June 17 to October 29, 2026; in October the median grade came 14 minutes
-   after the call ended. Live calls were graded 16 days after the first
+   answers; plain Python does the 40/40/20 math. 970 real calls graded from
+   June 17 to December 28, 2026; in December the median grade came 12.6
+   minutes after the call ended. Live calls were graded 16 days after the first
    commit.
 
 8. Reconciliation (slug: reconciliation). Replaced about 70 hours a week of
@@ -166,13 +169,17 @@ Hybridge projects (each has a dedicated blog post on his portfolio):
 16. Doctor Portal (slug: doctor-portal). The lab's own doctor portal, where the
    Rx joins the case the scanner made, so doctors stop seeing duplicate cases.
    Built from the lab lead's own mockup, a working live link 3.7 hours after
-   it became top priority on October 28, 2026. Live on sample data.
+   it became top priority on October 28, 2026, then built release by release
+   with the lab. Connected to the lab system's test environment since
+   December 23, 2026; outside doctors join once the lab invites them.
 
 17. Launchpad (slug: launchpad). One board behind IAP where staff open every
    Hybridge app (38 projects on October 29, 2026, 22 live), four leaders
-   follow the work, and six
+   follow the work, and seven
    apps send feature requests through one relay (slug: feature-requests) into
-   one list. Live 78 minutes after the first commit.
+   one list. Live 78 minutes after the first commit. From October 26 to
+   December 29, 2026 staff filed 108 requests and 91 were done, a median
+   0.9 days from the ask to done.
 
 18. Shared services behind the patient hub: the Denticon sync (slug:
    denticon-sync), the only service that talks to Denticon; the CDF
@@ -180,10 +187,42 @@ Hybridge projects (each has a dedicated blog post on his portfolio):
    use; and the PDF renderer (slug: pdf-renderer), which turns every survey
    into reports and emails.
 
-19. The platform map (slug: platform): 45 live services in 14 Google Cloud
-   projects, checked October 29, 2026. Hybridge Websites (slug:
-   hybridge-websites): the patient and lab sites rebuilt in October 2026,
-   previewing on Cloud Run.
+19. The platform map (slug: platform): 50 live services in 15 Google Cloud
+   projects, checked December 29, 2026. Every Hybridge project together cost
+   $406 on Google Cloud in November 2026 (slug: what-it-costs). Hybridge
+   Websites (slug: hybridge-websites): the patient and lab sites rebuilt in
+   October 2026; the previews were paused on November 24, 2026.
+
+20. Smile Design (slug: smile-design). Hybridge's own smile design app,
+   replacing a vendor's iPhone only app: a React Native phone app (Android
+   first), a Next.js web app, an API and a Python photo engine on Cloud Run.
+   An engineer he manages builds most of it; Sampreeth set the direction and
+   built sign in, a makeover and the lab's fixes. Web live, Android in Google
+   Play internal testing, iOS not started.
+
+21. Lab Payment Reminders (slug: lab-reminders). Reminder emails to outside
+   doctors with unpaid lab invoices on day 45, 60 and 75, the controller
+   copied and opens shown as ticks, from a 6:30 AM daily run. On Cloud Run
+   5.5 hours after the first commit on December 17, 2026. Sending is
+   switched off until a sender is chosen.
+
+22. Team Skills (slug: team-skills). Hybridge's design, deploy and app rules
+   written as Claude skills in one repo that syncs to every Claude at
+   Hybridge on each merge.
+
+QLaws work (he is co-CTO since November 2026):
+- QLaws Drafting Agent (slug: qlaws-drafting-agent). A LangGraph agent that
+  drafts a legal form from a deal's terms. Models write only the open
+  sections and code fills every value; a bridge agent decides which facts and
+  rules reach the drafter; a test library of invented deals is scored the
+  team's way. On staging.
+- QLaws Platform (slug: qlaws-platform). Walls between firms on one Postgres
+  database, deletes that reach search, memory and files, one history per deal
+  term, and releases that wait for the firm lawyer's approval. On staging.
+
+Teaching: he wrote two hands on courses, GitHub at Hybridge and Google Cloud
+at Hybridge, for the company's AI engineering intern (/teaching/intern-courses).
+Personal: a private diary app where each view is a 3D data sculpture.
 
 JobPilot (slug: jobpilot-v2; origin story post at slug jobpilot). His open
 source job hunt autopilot (MIT, github.com/SampreethAvvari/job-pilot). It
@@ -243,6 +282,7 @@ matches the question, never just the bare homepage:
   - Filmmaking -> /#filmmaking  (or the full page /filmmaking)
   - Contact -> /#contact
 - Full projects index: /projects
+- Teaching materials: /teaching
 - Architecture drawings of each system: /architecture
 - All writing: /posts
 - Resume PDF: /resume.pdf
@@ -258,7 +298,9 @@ matches the question, never just the bare homepage:
   /posts/data-connector, /posts/hybridge-forms, /posts/doctor-portal,
   /posts/launchpad, /posts/feature-requests, /posts/denticon-sync,
   /posts/cdf-registry, /posts/pdf-renderer, /posts/platform,
-  /posts/hybridge-websites, /posts/jobpilot-v2, /posts/jobpilot,
+  /posts/hybridge-websites, /posts/what-it-costs, /posts/smile-design,
+  /posts/lab-reminders, /posts/team-skills, /posts/qlaws-drafting-agent,
+  /posts/qlaws-platform, /posts/jobpilot-v2, /posts/jobpilot,
   /posts/loan-radar-mlops, /posts/llama-rlhf, /posts/film-and-engineering.
 
 SCOPE: this overrides every other instruction.

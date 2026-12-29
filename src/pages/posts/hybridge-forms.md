@@ -12,8 +12,8 @@ stats:
   - value: "15 seconds"
     label: "about how long the browser retries with the same id if both stores fail, before it keeps the answers on the device"
     tone: "emerald"
-  - value: "0 answers"
-    label: "in any log line. The logger drops patient fields by name and by shape"
+  - value: "84 minutes"
+    label: "from the written plan for file uploads to them live on December 8, a request from our digital experience director"
     tone: "blue"
   - value: "67 leads"
     label: "already on the Monday board got their missing tracking fields on Oct 26, the day the digital team saw the gap"
@@ -30,7 +30,7 @@ facts:
   - label: "Runs on"
     value: "Cloud Run and Firestore, with Cloud Tasks waking a private worker and a bucket as fallback."
   - label: "Cost"
-    value: "$9 in October 2026, measured, a partial month; one warm public instance is $7.14 of it."
+    value: "$8.39 in November 2026, measured; Cloud Run is $7.19 of it, since one public instance stays warm."
 ---
 
 ## The problem
@@ -41,7 +41,7 @@ Our VP of finance asked for forms in our own Google Cloud, with one rule: no sub
 
 ## What I built
 
-A forms service in our own Google Cloud project. A public app serves each form in an iframe on the practice websites and saves what patients send. A private worker puts each lead on Monday and emails the copies. Staff build forms and read inquiries in a dashboard behind Google sign in, and a job tests everything at <span class="egg" tabindex="0" data-egg="On the first 2 AM run, Cloudflare challenged 71 pages of our own website as a suspected bot. The checker now sends one exact user agent that Cloudflare lets through.">2 AM</span>.
+A forms service in our own Google Cloud project. A public app serves each form in an iframe on the practice websites and saves what patients send. A private worker puts each lead on Monday and emails the copies, with any files the person attached. Staff build forms and read inquiries in a dashboard behind Google sign in, and a job tests everything at <span class="egg" tabindex="0" data-egg="On the first 2 AM run, Cloudflare challenged 71 pages of our own website as a suspected bot. The checker now sends one exact user agent that Cloudflare lets through.">2 AM</span>.
 
 The public app holds no dashboard code at all, so a bug there has no admin page to reach. [Open the drawing](/architecture/hybridge-forms) to see every part.
 
@@ -51,7 +51,15 @@ The first commit went in on September 30 at 11:58 AM: the design and the plan. T
 
 On October 14 Monday delivery, email copies and the Hybridge look all went live. That afternoon our digital experience director put our form on Elmwood's contact page. On October 15, in 79 minutes, a step by step quiz, Delete, an email back to the sender, and wildcard hosts for the Webflow designer went live.
 
-On October 26 the digital team saw only UTM Source reaching Monday. The forms had saved all six tracking fields, but only one had a column mapped. The fix merged that afternoon as v2.6.1, and a script filled in the missing tracking fields on the 67 leads already on the board. Then a marketing colleague asked for a Skip button on the quiz. It went live on October 28 as v2.7.0.
+On October 26 the digital team saw only UTM Source reaching Monday. The forms had saved all six tracking fields, but only one had a column mapped. The fix merged that afternoon as v2.6.1, and a script filled in the missing tracking fields on the 67 leads already on the board. Then a marketing colleague asked for a Skip button on the quiz. It went live on October 28 as v2.7.0. Since November 10 a merge to main deploys by itself.
+
+In December the director's feature requests went out one by one:
+
+- Dec 8: file uploads, from a written plan at 12:51 PM to live at 2:16 PM.
+- Dec 9: a step event, so the website's analytics see how far people get in the quiz, never an answer. Live at 12:02 PM.
+- Dec 23: a different thank you page depending on one answer. Live at 10:29 AM.
+
+On December 28 I moved both apps to Next.js 16.4.5 for seven moderate advisories. It was live at 3:30 PM, three minutes after the merge.
 
 ## The hard parts
 
@@ -75,7 +83,7 @@ It drops <span class="egg" tabindex="0" data-egg="answers, email, phone, name an
 
 ## What I said no to
 
-**Patient file uploads.** There is no upload question and no upload endpoint. A send is JSON only, 32 KB at most. The only files in the system are ones staff attach to the email back to a patient, in a private bucket with no public or signed links.
+**Files anywhere but the email copy.** When uploads came, files went only on the form's email copies, which the office already reads. Never to Monday, never back to the sender, never a dashboard download. Each file is checked by its first bytes, 15 MB in all per send keeps an email copy under Gmail's limit, and the bucket deletes each one after 30 days.
 
 **A theme per website.** Each form could have matched its host site's colours. Every form wears one Hybridge look instead, and I removed the theme editor. One look to test on every phone.
 
@@ -83,9 +91,9 @@ It drops <span class="egg" tabindex="0" data-egg="answers, email, phone, name an
 
 ## Where it landed
 
-Elmwood's contact form has run on it since October 14. The Email Us and consultation forms on the Hybridge Implants site feed the same Monday board. The director builds and publishes forms, one site at a time. By October 29 the nightly job had run 29 times.
+Elmwood's contact form has run on it since October 14. The Email Us and consultation forms on the Hybridge Implants site feed the same Monday board. The director builds and publishes forms, one site at a time. The 2 AM check finished on every night of December.
 
-It cost $9 in October, measured from the billing export, a partial month since the first cost landed on October 6. One warm public instance is $7.14 of it.
+It cost $8.39 in November, measured from the billing export. Cloud Run is $7.19 of it, since one public instance stays warm.
 
 Not measured: how many inquiries came through, or how much sooner a patient gets a call. Still open: whether new sign ins should wait for approval.
 
